@@ -22,6 +22,7 @@ app.use((req, res, next) => {
   next();
 });
 
+app.use(express.static(path.join(__dirname, "public"), { dotfiles: "ignore" }));
 app.use(express.static(__dirname, { dotfiles: "ignore" }));
 
 app.get("*", (_req, res) => {
