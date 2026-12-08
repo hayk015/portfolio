@@ -13,10 +13,22 @@ const BLOCKED_FILES = new Set([
   "/server.js",
   "/package.json",
   "/package-lock.json",
+  "/vercel.json",
 ]);
 
+function isBlockedPath(reqPath) {
+  const normalized = reqPath.toLowerCase();
+  return (
+    BLOCKED_FILES.has(normalized) ||
+    normalized === "/scripts" ||
+    normalized.startsWith("/scripts/") ||
+    normalized === "/dist" ||
+    normalized.startsWith("/dist/")
+  );
+}
+
 app.use((req, res, next) => {
-  if (BLOCKED_FILES.has(req.path)) {
+  if (isBlockedPath(req.path)) {
     return res.status(404).end();
   }
   next();
@@ -29,6 +41,10 @@ app.get("*", (_req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`Server listening on http://${HOST}:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, HOST, () => {
+    console.log(`Server listening on http://${HOST}:${PORT}`);
+  });
+}
+
+export default app;
