@@ -2,737 +2,1637 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
       content="Hayakreev Raja — M.Sc AI &amp; ML student at CIT Coimbatore (CGPA 9.2). 1st Prize Winner at IGGNITRON Hackathon. TRACE compliance engine, EchoHive organizational memory, and UI/UX systems."
     />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Hayakreev Raja — AI &amp; ML Portfolio" />
+    <meta
+      property="og:description"
+      content="M.Sc AI &amp; ML student at CIT Coimbatore (CGPA 9.2). Building traceable compliance engines, organizational memory graphs, and clean product interfaces."
+    />
     <title>Hayakreev Raja — AI &amp; ML Portfolio</title>
-    <link rel="stylesheet" type="text/css" href="style.css" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Fragment+Mono:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <link rel="stylesheet" type="text/css" href="style.css" />
   </head>
   <body>
     <a href="#main-content" class="skip-link">Skip to main content</a>
 
-    <!-- Subtle fine-pointer cursor -->
+    <!-- Fine-pointer custom cursor -->
     <div class="cursor-outer" id="cursorOuter" aria-hidden="true"></div>
     <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
 
-    <!-- MAGNETTO FLOATING FROSTED-GLASS BOTTOM NAVIGATION DOCK -->
-    <nav class="magnetto-dock" id="magnettoDock" aria-label="Primary navigation">
-      <a
-        href="#hero"
-        class="dock-avatar"
-        aria-label="Hayakreev Raja — back to top"
-      >
-        <img
-          src="profile.jpeg"
-          alt="Hayakreev Raja"
-          referrerpolicy="no-referrer"
-        />
-      </a>
-      <div class="dock-tabs" id="dockTabs">
-        <a class="dock-link active" href="#hero">Home</a>
-        <a class="dock-link" href="#projects">Projects</a>
-        <a class="dock-link" href="#about">About</a>
-        <a class="dock-link" href="#capabilities">Capabilities</a>
-        <a class="dock-link" href="#credentials">Credentials</a>
-        <a class="dock-link" href="#contact">Contact</a>
-      </div>
-      <button
-        type="button"
-        class="dock-menu-btn"
-        id="dockMenuBtn"
-        aria-expanded="false"
-        aria-controls="dockMobileMenu"
-        aria-label="Toggle navigation menu"
-      >
-        Menu
-      </button>
-    </nav>
-
-    <div
-      class="dock-mobile-menu"
-      id="dockMobileMenu"
-      role="navigation"
-      aria-label="Mobile navigation"
-    >
-      <a class="dock-m-link" href="#hero" tabindex="-1">Home</a>
-      <a class="dock-m-link" href="#projects" tabindex="-1">Projects (04)</a>
-      <a class="dock-m-link" href="#about" tabindex="-1">About</a>
-      <a class="dock-m-link" href="#capabilities" tabindex="-1"
-        >Capabilities (04)</a
-      >
-      <a class="dock-m-link" href="#credentials" tabindex="-1"
-        >Credentials (06)</a
-      >
-      <a class="dock-m-link" href="#contact" tabindex="-1">Contact</a>
-    </div>
-
-    <main id="main-content" class="magnetto-page">
-      <!-- 01. MAGNETTO HERO CAPSULE (Full-bleed 156px rounded portrait container) -->
-      <section class="m-shell m-shell--hero" id="hero" aria-label="Introduction">
-        <div class="m-capsule m-capsule--hero">
-          <div class="m-hero-bg" aria-hidden="true">
-            <img
-              src="profile.jpeg"
-              alt=""
-              class="m-hero-bg-img"
-              referrerpolicy="no-referrer"
-              decoding="async"
-            />
-            <div class="m-hero-scrim"></div>
-          </div>
-
-          <div class="collab-stage" id="heroCollabStage" aria-hidden="true"></div>
-
-          <div class="m-hero-top-meta" id="heroTopMeta">
-            <span>M.SC AI &amp; ML &middot; CIT COIMBATORE</span>
-            <span>CGPA 9.2 &middot; 1ST PRIZE IGGNITRON</span>
-          </div>
-
-          <div class="m-hero-row">
-            <div class="m-hero-left">
-              <h1
-                class="m-hero-title"
-                id="heroHeadline"
-                aria-label="HAYAKREEV RAJA"
-              >
-                HAYAKREEV<br />RAJA
-              </h1>
-              <p class="m-hero-sub" id="heroSub">
-                AI &amp; ML SYSTEMS ENGINEER &middot; KNOWLEDGE GRAPHS &middot; UI/UX
-              </p>
-            </div>
-
-            <div class="m-hero-right" id="heroRightBox">
-              <p class="m-hero-bio" id="heroBio">
-                At the intersection of machine learning and clean product craft,
-                I build traceable compliance engines, organizational memory
-                graphs, and deployed AI systems that reason with proof.
-              </p>
-              <div class="m-hero-actions" id="heroActions">
-                <a class="m-btn m-btn--light" id="heroPrimaryCta" href="#projects">
-                  Explore More &#x2193;
-                </a>
-                <a
-                  class="m-btn m-btn--glass"
-                  href="https://echo-hive-five.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >EchoHive &#x2197;</a
-                >
-                <a
-                  class="m-btn m-btn--glass"
-                  href="https://trace-ten-bice.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >TRACE &#x2197;</a
-                >
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 02. MAGNETTO 2x2 FULL-BLEED VISUAL PROJECTS GRID -->
-      <section class="m-projects-section" id="projects" aria-labelledby="projects-hd">
-        <div
-          class="collab-stage"
-          id="projectsCollabStage"
-          aria-hidden="true"
-        ></div>
-        <h2 class="sr-only" id="projects-hd">Selected Projects</h2>
-
-        <div class="m-projects-grid">
-          <!-- Card 01: TRACE -->
-          <article class="m-proj-card" data-proj-card>
-            <div class="m-proj-media">
-              <img
-                src="/src/assets/images/project_trace_engine_1796663742614.jpg"
-                alt="TRACE Traceable Reasoning and Compliance Engine knowledge graph artwork"
-                loading="lazy"
-                referrerpolicy="no-referrer"
+    <!-- PORTFON FIXED TOP NAVIGATION (3-ZONE CONTRACT) -->
+    <header class="pf-header" id="siteHeader">
+      <div class="pf-header-inner">
+        <a href="#hero" class="pf-logo" aria-label="Hayakreev Raja home">
+          <span class="pf-logo-mark" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect width="24" height="24" rx="7" fill="#101010" />
+              <path
+                d="M7 6.5V17.5M17 6.5V17.5M7 12H17"
+                stroke="#ffffff"
+                stroke-width="2.1"
+                stroke-linecap="round"
               />
-              <div class="m-proj-scrim" aria-hidden="true"></div>
-            </div>
-            <div class="m-proj-top">
-              <span class="m-proj-num">01 / SEP 2026</span>
-              <span class="m-proj-tag">1ST PRIZE &middot; IGGNITRON 24H</span>
-            </div>
-            <div class="m-proj-glass">
-              <h3 class="m-proj-title">TRACE &mdash; Compliance Engine</h3>
-              <p class="m-proj-desc">
-                Enterprise AI system for document intelligence, obligation
-                extraction, Neo4j knowledge graph provenance, and hybrid local
-                Llama 3.1 reasoning with pgvector citations and Copilot.
-              </p>
-              <p class="m-proj-stack">
-                Next.js &middot; TypeScript &middot; FastAPI &middot; Llama 3.1
-                &middot; Neo4j &middot; pgvector
-              </p>
-              <div class="m-proj-links">
-                <a
-                  class="m-proj-btn"
-                  href="https://trace-ten-bice.vercel.app/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live App &#x2197;</a
-                >
-              </div>
-            </div>
-          </article>
+              <circle cx="17" cy="17" r="2.2" fill="#3458ff" />
+            </svg>
+          </span>
+          <span class="pf-logo-text">Hayakreev</span>
+        </a>
 
-          <!-- Card 02: EchoHive -->
-          <article class="m-proj-card" data-proj-card>
-            <div class="m-proj-media">
-              <img
-                src="/src/assets/images/project_echohive_memory_1796663744993.jpg"
-                alt="EchoHive AI Organizational Memory layered timeline artwork"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="m-proj-scrim" aria-hidden="true"></div>
-            </div>
-            <div class="m-proj-top">
-              <span class="m-proj-num">02 / DEC 2026</span>
-              <span class="m-proj-tag">LIVE DEPLOYED APP</span>
-            </div>
-            <div class="m-proj-glass">
-              <h3 class="m-proj-title">EchoHive &mdash; Org Memory AI</h3>
-              <p class="m-proj-desc">
-                Citation-grounded organizational memory with pre-LLM dataset
-                RBAC/ACL enforcement, decision evolution diffs, 3-lane git-style
-                history, cross-project Echo precedent discovery, and Cognee graph.
-              </p>
-              <p class="m-proj-stack">
-                React 19 &middot; TypeScript &middot; Node.js &middot; Gemini AI
-                &middot; pgvector &middot; Cognee
-              </p>
-              <div class="m-proj-links">
-                <a
-                  class="m-proj-btn"
-                  href="https://echo-hive-five.vercel.app"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Live App &#x2197;</a
-                >
-                <a
-                  class="m-proj-btn m-proj-btn--ghost"
-                  href="https://github.com/Nimaai2007/Echo-Hive"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub &#x2197;</a
-                >
-              </div>
-            </div>
-          </article>
+        <nav class="pf-nav" aria-label="Primary navigation">
+          <a href="#about" class="pf-nav-link">About</a>
+          <a href="#projects" class="pf-nav-link">Projects</a>
+          <a href="#capabilities" class="pf-nav-link">Capabilities</a>
+          <a href="#credentials" class="pf-nav-link">Credentials</a>
+          <a href="#faq" class="pf-nav-link">FAQ</a>
+        </nav>
 
-          <!-- Card 03: Cricket Website UI/UX -->
-          <article class="m-proj-card" data-proj-card>
-            <div class="m-proj-media">
-              <img
-                src="/src/assets/images/project_cricket_ui_1796663745566.jpg"
-                alt="Cricket Platform UI/UX modular design system showcase"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="m-proj-scrim" aria-hidden="true"></div>
-            </div>
-            <div class="m-proj-top">
-              <span class="m-proj-num">03 / NOV 2025</span>
-              <span class="m-proj-tag">UI / UX DESIGN SYSTEM</span>
-            </div>
-            <div class="m-proj-glass">
-              <h3 class="m-proj-title">Cricket Platform &mdash; UI/UX</h3>
-              <p class="m-proj-desc">
-                Intuitive cricket web platform designed in Figma with responsive
-                layouts for desktop, tablet, and mobile across match centers,
-                fixtures, team rankings, and scorecards.
-              </p>
-              <p class="m-proj-stack">
-                Figma &middot; Design Systems &middot; HTML / CSS &middot;
-                JavaScript &middot; Responsive Web
-              </p>
-              <div class="m-proj-links">
-                <a
-                  class="m-proj-btn"
-                  href="https://github.com/hayk015/Cricket-website-UI"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >GitHub &#x2197;</a
-                >
-              </div>
-            </div>
-          </article>
+        <div class="pf-header-action">
+          <a href="#contact" class="pf-btn pf-btn--sm">
+            <span class="pf-btn-label">
+              <span class="pf-btn-text-track">
+                <span>Get In Touch</span>
+                <span aria-hidden="true">Get In Touch</span>
+              </span>
+            </span>
+            <span class="pf-btn-circle" aria-hidden="true">
+              <span class="pf-btn-arrow-track">
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+                <svg viewBox="0 0 20 20" fill="none">
+                  <path
+                    d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </span>
+            </span>
+          </a>
 
-          <!-- Card 04: SQC Analyzer -->
-          <article class="m-proj-card" data-proj-card>
-            <div class="m-proj-media">
-              <img
-                src="/src/assets/images/capability_ai_systems_1796663746805.jpg"
-                alt="SQC Analyzer optical precision grid for statistical quality control"
-                loading="lazy"
-                referrerpolicy="no-referrer"
-              />
-              <div class="m-proj-scrim" aria-hidden="true"></div>
-            </div>
-            <div class="m-proj-top">
-              <span class="m-proj-num">04 / APR 2026</span>
-              <span class="m-proj-tag">3RD PRIZE &middot; INNOVATX CIT</span>
-            </div>
-            <div class="m-proj-glass">
-              <h3 class="m-proj-title">SQC Analyzer &mdash; Quality AI</h3>
-              <p class="m-proj-desc">
-                Award-winning Statistical Quality Control analyzer addressing
-                real-world fibre industry process stability, variance tracking,
-                and control-chart diagnostics at CIT Coimbatore.
-              </p>
-              <p class="m-proj-stack">
-                Python &middot; SciPy &middot; NumPy &middot; pandas &middot; R
-                &middot; Statistical Process Control
-              </p>
-              <div class="m-proj-links">
-                <a
-                  class="m-proj-btn"
-                  href="https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  >Research Paper Cert &#x2197;</a
-                >
-              </div>
-            </div>
-          </article>
-        </div>
-      </section>
-
-      <!-- 03. MAGNETTO ABOUT CAPSULE (Full-bleed 156px image + Centered 46px Frosted Glass Card) -->
-      <section class="m-shell" id="about" aria-labelledby="about-hd">
-        <div class="m-capsule m-capsule--about">
-          <div class="m-about-bg" aria-hidden="true">
-            <img
-              src="/src/assets/images/capability_design_craft_1796663747435.jpg"
-              alt=""
-              loading="lazy"
-              referrerpolicy="no-referrer"
-            />
-            <div class="m-about-scrim"></div>
-          </div>
-
-          <div class="collab-stage" id="aboutCollabStage" aria-hidden="true"></div>
-
-          <div class="m-about-glass" id="aboutGlassCard">
-            <div class="m-about-col-left">
-              <p class="m-mono-kicker">about me.26</p>
-              <h2 class="m-display-h1" id="about-hd">
-                CRAFTING AI THAT REASONS WITH PROOF.
-              </h2>
-            </div>
-
-            <div class="m-about-col-right">
-              <p class="m-about-lead" id="aboutManifesto">
-                I'm Hayakreev Raja, an M.Sc AI &amp; ML student at Coimbatore
-                Institute of Technology maintaining a 9.2 CGPA. Blending
-                mathematical rigor with modern software engineering, I transform
-                complex ideas into explainable, deployed intelligent systems.
-              </p>
-              <dl class="m-about-specs" id="aboutSpecs">
-                <div class="m-spec-row">
-                  <dt>Degree</dt>
-                  <dd>M.Sc Artificial Intelligence &amp; Machine Learning</dd>
-                </div>
-                <div class="m-spec-row">
-                  <dt>Institution</dt>
-                  <dd>Coimbatore Institute of Technology (CIT)</dd>
-                </div>
-                <div class="m-spec-row">
-                  <dt>Standing</dt>
-                  <dd>9.2 / 10.0 CGPA</dd>
-                </div>
-                <div class="m-spec-row">
-                  <dt>Location</dt>
-                  <dd>Coimbatore, Tamil Nadu, India</dd>
-                </div>
-                <div class="m-spec-row">
-                  <dt>Status</dt>
-                  <dd>Open to Internships &amp; ML Collaborations</dd>
-                </div>
-              </dl>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 04. MAGNETTO RECOGNIZED-BY / INSTITUTIONS CAPSULE (#161616, 156px radius) -->
-      <section class="m-shell" id="institutions" aria-label="Institutions and recognition">
-        <div class="m-capsule m-capsule--clients">
-          <div class="collab-stage" id="instCollabStage" aria-hidden="true"></div>
-          <p class="m-clients-desc" id="instDesc">
-            Educated, certified, and recognized across leading universities,
-            research symposiums, and national hackathons pushing applied AI
-            forward.
-          </p>
-          <div class="m-clients-logos" id="instLogos">
-            <div class="m-logo-tile">CIT COIMBATORE</div>
-            <div class="m-logo-tile">STANFORD ONLINE</div>
-            <div class="m-logo-tile">DEEPLEARNING.AI</div>
-            <div class="m-logo-tile">NPTEL &middot; IIT KGP &amp; KANPUR</div>
-            <div class="m-logo-tile">IBM SKILLSBUILD</div>
-            <div class="m-logo-tile">KPR IGGNITRON</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 05. MAGNETTO TWIN SIDE-BY-SIDE 156px CAPSULES: CAPABILITIES + METRICS -->
-      <section
-        class="m-shell m-shell--twin"
-        id="capabilities"
-        aria-labelledby="capabilities-hd"
-      >
-        <div class="collab-stage" id="capCollabStage" aria-hidden="true"></div>
-
-        <!-- Left 156px Capsule: Interactive Capabilities Stack -->
-        <div class="m-capsule m-capsule--services">
-          <h2 class="m-cap-title" id="capabilities-hd">CAPABILITIES</h2>
-
-          <div class="m-cap-visual" id="capVisualWrap">
-            <img
-              src="/src/assets/images/capability_ai_systems_1796663746805.jpg"
-              alt="Optical prism representing AI, ML and LLM pipelines"
-              id="capImage"
-              referrerpolicy="no-referrer"
-            />
-          </div>
-
-          <div
-            class="m-cap-pills"
-            role="tablist"
-            aria-label="Technical capability areas"
-            id="capTabs"
+          <button
+            type="button"
+            class="pf-menu-toggle"
+            id="mobileMenuBtn"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+            aria-label="Open navigation menu"
           >
-            <button
-              type="button"
-              class="m-cap-btn is-active"
-              role="tab"
-              aria-selected="true"
-              data-cap="ai"
-            >
-              <span>01</span> AI &amp; LLMs
-            </button>
-            <button
-              type="button"
-              class="m-cap-btn"
-              role="tab"
-              aria-selected="false"
-              data-cap="fullstack"
-            >
-              <span>02</span> Full-Stack
-            </button>
-            <button
-              type="button"
-              class="m-cap-btn"
-              role="tab"
-              aria-selected="false"
-              data-cap="graphs"
-            >
-              <span>03</span> Graphs &amp; DBs
-            </button>
-            <button
-              type="button"
-              class="m-cap-btn"
-              role="tab"
-              aria-selected="false"
-              data-cap="design"
-            >
-              <span>04</span> UI/UX
-            </button>
-          </div>
-
-          <div class="m-cap-copy" id="capCopyBlock" aria-live="polite">
-            <p class="m-cap-desc" id="capDesc">
-              Hybrid local Llama 3.1 &amp; Gemini reasoning pipelines, Ollama
-              runtime, Python ML (NumPy, pandas, SciPy, Matplotlib), supervised
-              learning, and Statistical Process Control.
-            </p>
-            <p class="m-cap-stack" id="capStack">
-              Python &middot; Llama 3.1 &middot; Gemini API &middot; Ollama
-              &middot; SciPy &middot; R
-            </p>
-          </div>
+            <span></span>
+            <span></span>
+          </button>
         </div>
+      </div>
 
-        <!-- Right 156px Capsule: Giant Centered Magnetto Metrics -->
-        <div class="m-capsule m-capsule--metrics" id="metricsBand">
-          <h2 class="m-cap-title">METRICS</h2>
+      <!-- Mobile Navigation Drawer -->
+      <div class="pf-mobile-drawer" id="mobileDrawer" hidden>
+        <nav class="pf-mobile-nav" aria-label="Mobile navigation">
+          <a href="#about" class="pf-mobile-link">About</a>
+          <a href="#projects" class="pf-mobile-link">Projects</a>
+          <a href="#capabilities" class="pf-mobile-link">Capabilities</a>
+          <a href="#tracks" class="pf-mobile-link">Collaboration</a>
+          <a href="#awards" class="pf-mobile-link">Honours</a>
+          <a href="#credentials" class="pf-mobile-link">Credentials</a>
+          <a href="#faq" class="pf-mobile-link">FAQ</a>
+          <a href="#contact" class="pf-mobile-cta">Get In Touch</a>
+        </nav>
+      </div>
+    </header>
 
-          <div class="m-metrics-stack">
-            <div class="m-metric-item">
-              <div class="m-metric-num stat-num" data-target="9.2" data-dec="1">
-                9.2
-              </div>
-              <div class="m-metric-label">Current M.Sc AI &amp; ML CGPA</div>
+    <main id="main-content">
+      <!-- 01. PORTFON HERO SECTION -->
+      <section class="pf-hero" id="hero" aria-label="Introduction">
+        <div class="collab-stage" id="heroCollabStage" aria-hidden="true"></div>
+        <div class="pf-container pf-hero-container">
+          <!-- Monumental Portfon Top Display Word -->
+          <div class="pf-hero-display-wrap">
+            <p class="pf-hero-display" id="heroDisplayWord">AI Engineer</p>
+          </div>
+
+          <!-- Central Stage: Left Discipline Context + Arched Portrait Dome + Right Counters -->
+          <div class="pf-hero-stage">
+            <div class="pf-hero-side-left" data-reveal>
+              <p class="pf-hero-eyebrow">CIT Coimbatore &middot; M.Sc AI &amp; ML</p>
+              <p class="pf-hero-discipline">
+                LLM Reasoning &middot; Knowledge Graphs &middot; Full-Stack AI &middot; UI/UX Systems
+              </p>
             </div>
-            <div class="m-metric-divider" aria-hidden="true"></div>
-            <div class="m-metric-item">
-              <div class="m-metric-num stat-num" data-target="3" data-pad="2">
-                03
-              </div>
-              <div class="m-metric-label">Hackathon &amp; Research Awards</div>
+
+            <div class="pf-hero-arch-frame" data-reveal>
+              <div class="pf-hero-arch-glow" aria-hidden="true"></div>
+              <img
+                src="profile.jpeg"
+                alt="Portrait of Hayakreev Raja, M.Sc AI and ML student"
+                class="pf-hero-portrait"
+                referrerpolicy="no-referrer"
+              />
             </div>
-            <div class="m-metric-divider" aria-hidden="true"></div>
-            <div class="m-metric-item">
-              <div class="m-metric-num stat-num" data-target="6" data-pad="2">
-                06
+
+            <div class="pf-hero-counters" data-reveal>
+              <div class="pf-hero-counter-item">
+                <div class="pf-hero-counter-val">
+                  <span class="pf-count" data-target="9.2" data-dec="1">9.2</span>
+                </div>
+                <p class="pf-hero-counter-label">M.Sc AI &amp; ML CGPA</p>
               </div>
-              <div class="m-metric-label">Verified Tech &amp; AI Certs</div>
+              <div class="pf-hero-counter-divider" aria-hidden="true"></div>
+              <div class="pf-hero-counter-item">
+                <div class="pf-hero-counter-val">
+                  <span class="pf-count" data-target="3" data-pad="2">03</span><span>+</span>
+                </div>
+                <p class="pf-hero-counter-label">Hackathon &amp; Research Prizes</p>
+              </div>
             </div>
-            <div class="m-metric-divider" aria-hidden="true"></div>
-            <div class="m-metric-item">
-              <div
-                class="m-metric-num stat-num"
-                data-target="4"
-                data-pad="2"
-                data-suffix="+"
-              >
-                04+
+          </div>
+
+          <!-- Soft Portfon Mist Overlay & Bottom Intro Row -->
+          <div class="pf-hero-bottom">
+            <div class="pf-hero-mist" aria-hidden="true"></div>
+            <div class="pf-hero-bottom-inner">
+              <div class="pf-hero-intro">
+                <h1 class="pf-hero-name">Hey, I&rsquo;m Hayakreev Raja</h1>
+                <p class="pf-hero-role">
+                  AI &amp; ML Systems, Knowledge Graphs &amp; Product UI/UX
+                </p>
               </div>
-              <div class="m-metric-label">Shipped AI &amp; Web Systems</div>
+
+              <div class="pf-hero-actions">
+                <a href="#projects" class="pf-btn">
+                  <span class="pf-btn-label">
+                    <span class="pf-btn-text-track">
+                      <span>Explore Projects</span>
+                      <span aria-hidden="true">Explore Projects</span>
+                    </span>
+                  </span>
+                  <span class="pf-btn-circle" aria-hidden="true">
+                    <span class="pf-btn-arrow-track">
+                      <svg viewBox="0 0 20 20" fill="none">
+                        <path
+                          d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <svg viewBox="0 0 20 20" fill="none">
+                        <path
+                          d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+
+                <div class="pf-hero-quicklinks">
+                  <a
+                    href="https://trace-ten-bice.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pf-text-link"
+                    >TRACE &#x2197;</a
+                  >
+                  <span class="pf-sep" aria-hidden="true">&middot;</span>
+                  <a
+                    href="https://echo-hive-five.vercel.app"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pf-text-link"
+                    >EchoHive &#x2197;</a
+                  >
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 06. MAGNETTO JOURNAL CAPSULE -> CREDENTIALS & HONOURS (#161616, 156px radius) -->
-      <section class="m-shell" id="credentials" aria-labelledby="creds-hd">
-        <div class="m-capsule m-capsule--journal">
-          <div
-            class="collab-stage"
-            id="credsCollabStage"
-            aria-hidden="true"
-          ></div>
-
-          <div class="m-journal-head">
-            <h2 class="m-display-h1" id="creds-hd">CREDENTIALS</h2>
-            <p class="m-journal-intro">
-              Verified certifications from Stanford Online, IIT Kharagpur &amp;
-              IIT Kanpur (NPTEL), and IBM SkillsBuild paired with national
-              hackathon and research honours.
-            </p>
-          </div>
-
-          <div class="m-journal-grid" id="certsGrid">
-            <a
-              class="m-jcard"
-              href="https://coursera.org/verify/NMD1S71PFRBO"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--stanford">
-                <span>STANFORD ONLINE</span>
-                <span>01</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">
-                  Supervised Machine Learning: Regression and Classification
-                </h3>
-                <p class="m-jcard-meta">
-                  DeepLearning.AI &middot; Aug 9, 2026 &middot; Verify &#x2197;
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="m-jcard"
-              href="/assets/aistudio/NPTEL_Programming_in_java_2aa9b957.pdf"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--nptel-silver">
-                <span>NPTEL ELITE + SILVER &middot; IIT KHARAGPUR</span>
-                <span>02</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">Programming in Java</h3>
-                <p class="m-jcard-meta">
-                  IIT Kharagpur &middot; Score 85% &middot; Jul&ndash;Oct 2026
-                  &middot; View PDF &#x2197;
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="m-jcard"
-              href="https://drive.google.com/file/d/1nedCwR-htSXOT5dK2lPTZacIQDbfLj9P/view?usp=sharing"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--nptel">
-                <span>NPTEL ELITE &middot; IIT KANPUR</span>
-                <span>03</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">
-                  Exploratory Data Analysis for Data Science with R Software
-                </h3>
-                <p class="m-jcard-meta">
-                  IIT Kanpur &middot; Score 67% &middot; Apr 2026 &middot; Verify &#x2197;
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="m-jcard"
-              href="https://www.credly.com/badges/69a96b55-9ee5-4b5a-a437-7433109b2986"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--ibm">
-                <span>IBM SKILLSBUILD</span>
-                <span>04</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">
-                  Artificial Intelligence Fundamentals
-                </h3>
-                <p class="m-jcard-meta">
-                  IBM SkillsBuild &middot; Jan 24, 2026 &middot; Credly &#x2197;
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="m-jcard"
-              href="https://www.credly.com/badges/3bf5cb6c-a135-4219-8d81-fc0b98d687bd"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--slate">
-                <span>IBM SKILLSBUILD</span>
-                <span>05</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">
-                  Getting Started with Artificial Intelligence
-                </h3>
-                <p class="m-jcard-meta">
-                  IBM SkillsBuild &middot; Jan 25, 2026 &middot; Credly &#x2197;
-                </p>
-              </div>
-            </a>
-
-            <a
-              class="m-jcard"
-              href="https://www.credly.com/go/SZhRx6cC"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <div class="m-jcard-thumb m-jcard-thumb--obsidian">
-                <span>IBM SKILLSBUILD</span>
-                <span>06</span>
-              </div>
-              <div class="m-jcard-body">
-                <h3 class="m-jcard-title">AI Literacy</h3>
-                <p class="m-jcard-meta">
-                  IBM SkillsBuild &middot; Feb 1, 2026 &middot; Credly &#x2197;
-                </p>
-              </div>
-            </a>
-          </div>
-
-          <!-- Honours & Recognition Inside Journal Capsule -->
-          <div class="m-honours-wrap" id="awards">
-            <div class="m-honours-head">
-              <span class="m-mono-kicker">honours &amp; recognition.26</span>
-              <span class="m-mono-kicker">(03)</span>
+      <!-- 02. PORTFON ABOUT SECTION -->
+      <section class="pf-section pf-about" id="about" aria-labelledby="about-heading">
+        <div class="collab-stage" id="aboutCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-about-top" data-reveal>
+            <div class="pf-kicker">
+              <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                  fill="#3458ff"
+                />
+              </svg>
+              <span>About Me</span>
             </div>
-            <div class="m-honours-list" id="honoursList">
-              <article class="m-honour-row">
-                <span class="m-honour-rank">1ST PRIZE</span>
-                <div class="m-honour-text">
-                  <h3>IGGNITRON 24-Hour Hackathon &mdash; KPR Institute of Technology</h3>
-                  <p>
-                    Won 1st Prize for TRACE, an AI-powered traceable reasoning
-                    and compliance engine powered by Neo4j and local Llama 3.1.
-                  </p>
-                </div>
-                <span class="m-honour-date">SEP 2026</span>
-              </article>
 
-              <article class="m-honour-row">
-                <span class="m-honour-rank">2ND PRIZE</span>
-                <div class="m-honour-text">
-                  <h3>Paper Presentation &mdash; SNS College of Technology</h3>
-                  <p>
-                    Presented research on Statistical Process Control (SPC) and
-                    secured 2nd Prize.
+            <div class="pf-about-headline-row">
+              <h2 class="pf-section-title pf-about-manifesto" id="about-heading">
+                I engineer explainable AI systems that connect mathematical rigor, provenance, and visual clarity.
+              </h2>
+
+              <a href="#contact" class="pf-btn">
+                <span class="pf-btn-label">
+                  <span class="pf-btn-text-track">
+                    <span>Get In Touch</span>
+                    <span aria-hidden="true">Get In Touch</span>
+                  </span>
+                </span>
+                <span class="pf-btn-circle" aria-hidden="true">
+                  <span class="pf-btn-arrow-track">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <div class="pf-about-grid">
+            <!-- Left Visual Card -->
+            <div class="pf-about-media-card" data-reveal>
+              <img
+                src="/src/assets/images/capability_design_craft_1796663747435.jpg"
+                alt="Architectural software design workspace aesthetic"
+                loading="lazy"
+                referrerpolicy="no-referrer"
+              />
+              <div class="pf-about-media-caption">
+                <span>Coimbatore Institute of Technology</span>
+                <span aria-hidden="true">&middot;</span>
+                <span>M.Sc Artificial Intelligence &amp; Machine Learning</span>
+              </div>
+            </div>
+
+            <!-- Right Metric Cards + Bio Card -->
+            <div class="pf-about-right">
+              <div class="pf-about-metrics" data-reveal>
+                <div class="pf-surface-card pf-stat-card">
+                  <div class="pf-stat-big">
+                    <span class="pf-count" data-target="9.2" data-dec="1">9.2</span>
+                    <span class="pf-stat-denom">/ 10</span>
+                  </div>
+                  <p class="pf-stat-label">Academic Standing in M.Sc AI &amp; ML at CIT Coimbatore</p>
+                </div>
+
+                <div class="pf-surface-card pf-stat-card">
+                  <div class="pf-stat-big pf-stat-big--star">
+                    <span>1st</span>
+                    <svg class="pf-gold-star" viewBox="0 0 20 20" fill="#ffc036" aria-hidden="true">
+                      <path
+                        d="M10 1.8L12.45 6.76L17.92 7.56L13.96 11.42L14.9 16.87L10 14.3L5.1 16.87L6.04 11.42L2.08 7.56L7.55 6.76L10 1.8Z"
+                      />
+                    </svg>
+                  </div>
+                  <p class="pf-stat-label">Prize at IGGNITRON 24-Hour Hackathon &middot; 6 Verified Certs</p>
+                </div>
+              </div>
+
+              <div class="pf-surface-card pf-about-bio-card" data-reveal>
+                <h3 class="pf-card-heading">Mathematical Rigor, Clean Execution.</h3>
+                <p class="pf-body-copy">
+                  I&rsquo;m Hayakreev Raja, an M.Sc AI &amp; ML student in Coimbatore, Tamil Nadu.
+                  From Neo4j compliance provenance engines and citation-grounded organizational
+                  memory to Statistical Process Control and Figma-crafted responsive UIs, I build
+                  deployed systems that reason with proof.
+                </p>
+
+                <dl class="pf-about-specs">
+                  <div class="pf-spec-item">
+                    <dt>Degree</dt>
+                    <dd>M.Sc AI &amp; ML &middot; CIT Coimbatore</dd>
+                  </div>
+                  <div class="pf-spec-item">
+                    <dt>Focus</dt>
+                    <dd>LLM Pipelines &middot; Knowledge Graphs &middot; Product UI/UX</dd>
+                  </div>
+                  <div class="pf-spec-item">
+                    <dt>Availability</dt>
+                    <dd>Open to AI/ML Internships &amp; Research Collaborations</dd>
+                  </div>
+                </dl>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03. PORTFON PORTFOLIO SECTION (4 STACKED NUMBERED SHOWCASE CARDS) -->
+      <section class="pf-section pf-portfolio" id="projects" aria-labelledby="portfolio-heading">
+        <div class="collab-stage" id="projectsCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-section-head" data-reveal>
+            <div class="pf-kicker">
+              <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                  fill="#3458ff"
+                />
+              </svg>
+              <span>My Portfolio</span>
+            </div>
+            <h2 class="pf-section-title" id="portfolio-heading">
+              Projects That Delivered Real Impact
+            </h2>
+          </div>
+
+          <div class="pf-projects-stack">
+            <!-- Project 01: TRACE -->
+            <article class="pf-project-card" data-reveal data-project-id="trace">
+              <div class="pf-project-top">
+                <div>
+                  <p class="pf-project-meta">Sep 2026 &middot; 1st Prize IGGNITRON 24H Hackathon</p>
+                  <h3 class="pf-project-title">TRACE &mdash; Compliance Engine</h3>
+                </div>
+                <span class="pf-project-num" aria-hidden="true">01</span>
+              </div>
+
+              <div class="pf-project-body">
+                <div class="pf-project-info">
+                  <p class="pf-project-desc">
+                    Enterprise AI system for document intelligence, obligation extraction, Neo4j
+                    knowledge graph provenance, and hybrid local Llama 3.1 reasoning with pgvector
+                    citations and an interactive compliance Copilot.
+                  </p>
+                  <p class="pf-project-stack">
+                    Next.js &middot; TypeScript &middot; FastAPI &middot; Llama 3.1 &middot; Neo4j &middot; pgvector
+                  </p>
+                  <div class="pf-project-actions">
+                    <a
+                      href="https://trace-ten-bice.vercel.app/"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pf-btn"
+                    >
+                      <span class="pf-btn-label">
+                        <span class="pf-btn-text-track">
+                          <span>Explore Project</span>
+                          <span aria-hidden="true">Explore Project</span>
+                        </span>
+                      </span>
+                      <span class="pf-btn-circle" aria-hidden="true">
+                        <span class="pf-btn-arrow-track">
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      class="pf-ghost-btn"
+                      data-open-project="trace"
+                    >
+                      Architecture Notes
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="pf-project-media"
+                  data-open-project="trace"
+                  aria-label="Inspect TRACE Compliance Engine architecture"
+                >
+                  <img
+                    src="/src/assets/images/project_trace_engine_1796663742614.jpg"
+                    alt="TRACE Traceable Reasoning and Compliance Engine knowledge graph artwork"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 02: EchoHive -->
+            <article class="pf-project-card" data-reveal data-project-id="echohive">
+              <div class="pf-project-top">
+                <div>
+                  <p class="pf-project-meta">Dec 2026 &middot; Live Deployed Web Application</p>
+                  <h3 class="pf-project-title">EchoHive &mdash; Org Memory AI</h3>
+                </div>
+                <span class="pf-project-num" aria-hidden="true">02</span>
+              </div>
+
+              <div class="pf-project-body">
+                <div class="pf-project-info">
+                  <p class="pf-project-desc">
+                    Citation-grounded organizational memory platform featuring pre-LLM dataset
+                    RBAC/ACL enforcement, decision evolution diffs, 3-lane git-style timeline
+                    history, cross-project Echo precedent discovery, and Cognee knowledge graph.
+                  </p>
+                  <p class="pf-project-stack">
+                    React 19 &middot; TypeScript &middot; Node.js &middot; Gemini AI &middot; pgvector &middot; Cognee
+                  </p>
+                  <div class="pf-project-actions">
+                    <a
+                      href="https://echo-hive-five.vercel.app"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pf-btn"
+                    >
+                      <span class="pf-btn-label">
+                        <span class="pf-btn-text-track">
+                          <span>Explore Project</span>
+                          <span aria-hidden="true">Explore Project</span>
+                        </span>
+                      </span>
+                      <span class="pf-btn-circle" aria-hidden="true">
+                        <span class="pf-btn-arrow-track">
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </a>
+                    <a
+                      href="https://github.com/Nimaai2007/Echo-Hive"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pf-ghost-btn"
+                      >GitHub &#x2197;</a
+                    >
+                    <button
+                      type="button"
+                      class="pf-ghost-btn"
+                      data-open-project="echohive"
+                    >
+                      Architecture Notes
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="pf-project-media"
+                  data-open-project="echohive"
+                  aria-label="Inspect EchoHive Org Memory AI architecture"
+                >
+                  <img
+                    src="/src/assets/images/project_echohive_memory_1796663744993.jpg"
+                    alt="EchoHive AI Organizational Memory layered timeline artwork"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 03: Cricket Platform -->
+            <article class="pf-project-card" data-reveal data-project-id="cricket">
+              <div class="pf-project-top">
+                <div>
+                  <p class="pf-project-meta">Nov 2025 &middot; Responsive UI/UX Design System</p>
+                  <h3 class="pf-project-title">Cricket Platform &mdash; UI/UX</h3>
+                </div>
+                <span class="pf-project-num" aria-hidden="true">03</span>
+              </div>
+
+              <div class="pf-project-body">
+                <div class="pf-project-info">
+                  <p class="pf-project-desc">
+                    Intuitive multi-device cricket web platform architected in Figma and implemented
+                    with responsive layouts across desktop, tablet, and mobile for live match
+                    centers, fixtures, team rankings, and structured scorecards.
+                  </p>
+                  <p class="pf-project-stack">
+                    Figma &middot; Design Systems &middot; HTML / CSS &middot; JavaScript &middot; Responsive Web
+                  </p>
+                  <div class="pf-project-actions">
+                    <a
+                      href="https://github.com/hayk015/Cricket-website-UI"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="pf-btn"
+                    >
+                      <span class="pf-btn-label">
+                        <span class="pf-btn-text-track">
+                          <span>Explore Project</span>
+                          <span aria-hidden="true">Explore Project</span>
+                        </span>
+                      </span>
+                      <span class="pf-btn-circle" aria-hidden="true">
+                        <span class="pf-btn-arrow-track">
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      class="pf-ghost-btn"
+                      data-open-project="cricket"
+                    >
+                      Design Breakdown
+                    </button>
+                  </div>
+                </div>
+
+                <button
+                  type="button"
+                  class="pf-project-media"
+                  data-open-project="cricket"
+                  aria-label="Inspect Cricket Platform UI/UX design system"
+                >
+                  <img
+                    src="/src/assets/images/project_cricket_ui_1796663745566.jpg"
+                    alt="Cricket Platform UI/UX modular design system showcase"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                </button>
+              </div>
+            </article>
+
+            <!-- Project 04: SQC Analyzer -->
+            <article class="pf-project-card" data-reveal data-project-id="sqc">
+              <div class="pf-project-top">
+                <div>
+                  <p class="pf-project-meta">Apr 2026 &middot; 3rd Prize InnovatX CIT &middot; 2nd Prize SNS Paper</p>
+                  <h3 class="pf-project-title">SQC Analyzer &mdash; Quality AI</h3>
+                </div>
+                <span class="pf-project-num" aria-hidden="true">04</span>
+              </div>
+
+              <div class="pf-project-body">
+                <div class="pf-project-info">
+                  <p class="pf-project-desc">
+                    Award-winning Statistical Quality Control analyzer addressing real-world fibre
+                    industry process stability, automated variance tracking, anomaly detection, and
+                    control-chart diagnostics developed at CIT Coimbatore.
+                  </p>
+                  <p class="pf-project-stack">
+                    Python &middot; SciPy &middot; NumPy &middot; pandas &middot; R &middot; Statistical Process Control
+                  </p>
+                  <div class="pf-project-actions">
                     <a
                       href="https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
-                      class="m-inline-link"
-                      >Verify Certificate &#x2197;</a
+                      class="pf-btn"
                     >
-                  </p>
+                      <span class="pf-btn-label">
+                        <span class="pf-btn-text-track">
+                          <span>View Certificate</span>
+                          <span aria-hidden="true">View Certificate</span>
+                        </span>
+                      </span>
+                      <span class="pf-btn-circle" aria-hidden="true">
+                        <span class="pf-btn-arrow-track">
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                          <svg viewBox="0 0 20 20" fill="none">
+                            <path
+                              d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                              stroke="currentColor"
+                              stroke-width="1.8"
+                              stroke-linecap="round"
+                              stroke-linejoin="round"
+                            />
+                          </svg>
+                        </span>
+                      </span>
+                    </a>
+                    <button
+                      type="button"
+                      class="pf-ghost-btn"
+                      data-open-project="sqc"
+                    >
+                      Research Summary
+                    </button>
+                  </div>
                 </div>
-                <span class="m-honour-date">MAR 2026</span>
-              </article>
 
-              <article class="m-honour-row">
-                <span class="m-honour-rank">3RD PRIZE</span>
-                <div class="m-honour-text">
-                  <h3>InnovatX 2026 &mdash; Coimbatore Institute of Technology</h3>
-                  <p>
-                    Awarded 3rd Prize for the SQC Analyzer addressing fibre
-                    industry quality control.
-                  </p>
+                <button
+                  type="button"
+                  class="pf-project-media"
+                  data-open-project="sqc"
+                  aria-label="Inspect SQC Analyzer research summary"
+                >
+                  <img
+                    src="/src/assets/images/capability_ai_systems_1796663746805.jpg"
+                    alt="SQC Analyzer optical precision grid for statistical quality control"
+                    loading="lazy"
+                    referrerpolicy="no-referrer"
+                  />
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04. PORTFON CORE SERVICES / CAPABILITIES SECTION -->
+      <section class="pf-section pf-services" id="capabilities" aria-labelledby="services-heading">
+        <div class="collab-stage" id="capCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-section-head" data-reveal>
+            <div class="pf-kicker">
+              <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                  fill="#3458ff"
+                />
+              </svg>
+              <span>Core Capabilities</span>
+            </div>
+            <h2 class="pf-section-title" id="services-heading">
+              Engineering Solutions Built For Proof
+            </h2>
+          </div>
+
+          <!-- Portfon Frosted Blue-Glass Interactive Deck -->
+          <div class="pf-services-stage" data-reveal>
+            <div class="pf-services-deck" id="servicesDeck" role="tablist" aria-label="Core technical capabilities">
+              <!-- Card 1 -->
+              <button
+                type="button"
+                class="pf-service-panel is-active"
+                role="tab"
+                aria-selected="true"
+                data-service="0"
+              >
+                <div class="pf-service-glow" aria-hidden="true"></div>
+                <div class="pf-service-head">
+                  <span class="pf-service-idx">01</span>
+                  <h3 class="pf-service-name">AI &amp; LLM Systems</h3>
                 </div>
-                <span class="m-honour-date">APR 2026</span>
-              </article>
+                <div class="pf-service-detail">
+                  <p class="pf-service-summary">
+                    Hybrid local Llama 3.1 and cloud Gemini reasoning pipelines engineered for
+                    citation-backed accuracy, low latency, and verifiable outputs.
+                  </p>
+                  <ul class="pf-service-list">
+                    <li>Llama 3.1 &amp; Ollama Local Runtimes</li>
+                    <li>Gemini API &amp; Structured Extraction</li>
+                    <li>Python ML (NumPy, pandas, SciPy)</li>
+                    <li>Supervised Regression &amp; Classification</li>
+                    <li>Statistical Process Control (SPC / R)</li>
+                  </ul>
+                </div>
+              </button>
+
+              <!-- Card 2 -->
+              <button
+                type="button"
+                class="pf-service-panel"
+                role="tab"
+                aria-selected="false"
+                data-service="1"
+              >
+                <div class="pf-service-glow" aria-hidden="true"></div>
+                <div class="pf-service-head">
+                  <span class="pf-service-idx">02</span>
+                  <h3 class="pf-service-name">Graphs &amp; Retrieval</h3>
+                </div>
+                <div class="pf-service-detail">
+                  <p class="pf-service-summary">
+                    Graph-grounded provenance and vector retrieval architectures that enforce
+                    dataset permissions before generation ever begins.
+                  </p>
+                  <ul class="pf-service-list">
+                    <li>Neo4j Provenance Knowledge Graphs</li>
+                    <li>Cognee Organizational Memory</li>
+                    <li>PostgreSQL &amp; pgvector Citations</li>
+                    <li>Pre-LLM RBAC &amp; ACL Filtering</li>
+                    <li>Cross-Project Precedent Discovery</li>
+                  </ul>
+                </div>
+              </button>
+
+              <!-- Card 3 -->
+              <button
+                type="button"
+                class="pf-service-panel"
+                role="tab"
+                aria-selected="false"
+                data-service="2"
+              >
+                <div class="pf-service-glow" aria-hidden="true"></div>
+                <div class="pf-service-head">
+                  <span class="pf-service-idx">03</span>
+                  <h3 class="pf-service-name">Full-Stack Web</h3>
+                </div>
+                <div class="pf-service-detail">
+                  <p class="pf-service-summary">
+                    Production-deployed web platforms bridging Python AI backends with clean,
+                    responsive TypeScript and React frontends.
+                  </p>
+                  <ul class="pf-service-list">
+                    <li>Next.js &amp; React 19 + TypeScript</li>
+                    <li>FastAPI &amp; Node.js API Services</li>
+                    <li>Java Core &amp; Object-Oriented Design</li>
+                    <li>Real-Time Document Intelligence Flows</li>
+                    <li>Vercel Continuous Deployment</li>
+                  </ul>
+                </div>
+              </button>
+
+              <!-- Card 4 -->
+              <button
+                type="button"
+                class="pf-service-panel"
+                role="tab"
+                aria-selected="false"
+                data-service="3"
+              >
+                <div class="pf-service-glow" aria-hidden="true"></div>
+                <div class="pf-service-head">
+                  <span class="pf-service-idx">04</span>
+                  <h3 class="pf-service-name">UI/UX Systems</h3>
+                </div>
+                <div class="pf-service-detail">
+                  <p class="pf-service-summary">
+                    Structured visual hierarchy, responsive design systems, and readable interfaces
+                    that turn dense technical tools into intuitive products.
+                  </p>
+                  <ul class="pf-service-list">
+                    <li>Figma Systems &amp; Interactive Prototypes</li>
+                    <li>Responsive Desktop, Tablet &amp; Mobile UI</li>
+                    <li>Timeline Diffs &amp; Graph Visualizations</li>
+                    <li>WCAG-Conscious Typography &amp; Contrast</li>
+                    <li>Clean HTML5, CSS3 &amp; JavaScript</li>
+                  </ul>
+                </div>
+              </button>
+            </div>
+
+            <!-- Right Portfon Side Impact Card -->
+            <div class="pf-service-cta-card">
+              <div>
+                <p class="pf-service-cta-kicker">Collaborate</p>
+                <h3 class="pf-service-cta-title">Let&rsquo;s Create Impact</h3>
+                <p class="pf-service-cta-copy">
+                  Looking for an AI/ML intern or technical collaborator who ships end-to-end
+                  systems with clean interfaces?
+                </p>
+              </div>
+              <a href="#contact" class="pf-btn pf-btn--full">
+                <span class="pf-btn-label">
+                  <span class="pf-btn-text-track">
+                    <span>Get In Touch</span>
+                    <span aria-hidden="true">Get In Touch</span>
+                  </span>
+                </span>
+                <span class="pf-btn-circle" aria-hidden="true">
+                  <span class="pf-btn-arrow-track">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Institutional Recognition Marquee Ribbon -->
+          <div class="pf-marquee" aria-label="Recognized institutions and platforms">
+            <div class="pf-marquee-track">
+              <span>CIT Coimbatore</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>Stanford Online</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>DeepLearning.AI</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>NPTEL IIT Kharagpur</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>NPTEL IIT Kanpur</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>IBM SkillsBuild</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>KPR IGGNITRON</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span>SNS College of Technology</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <!-- Duplicate for seamless loop -->
+              <span aria-hidden="true">CIT Coimbatore</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">Stanford Online</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">DeepLearning.AI</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">NPTEL IIT Kharagpur</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">NPTEL IIT Kanpur</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">IBM SkillsBuild</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">KPR IGGNITRON</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
+              <span aria-hidden="true">SNS College of Technology</span>
+              <span class="pf-marquee-dot" aria-hidden="true">&middot;</span>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- 07. MAGNETTO CONTACT CAPSULE (Full-bleed 156px Backdrop + 46px Frosted Glass Form) -->
-      <section class="m-shell" id="contact" aria-labelledby="contact-hd">
-        <div class="m-capsule m-capsule--contact">
-          <div class="m-contact-bg" aria-hidden="true">
-            <img
-              src="/src/assets/images/project_echohive_memory_1796663744993.jpg"
-              alt=""
-              loading="lazy"
-              referrerpolicy="no-referrer"
-            />
-            <div class="m-contact-scrim"></div>
+      <!-- 05. PORTFON 2-CARD COLLABORATION TRACKS (PORTFON PRICING ARCHITECTURE) -->
+      <section class="pf-section pf-tracks" id="tracks" aria-labelledby="tracks-heading">
+        <div class="collab-stage" id="tracksCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-section-head" data-reveal>
+            <div class="pf-kicker">
+              <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                  fill="#3458ff"
+                />
+              </svg>
+              <span>Collaboration Tracks</span>
+            </div>
+            <h2 class="pf-section-title" id="tracks-heading">
+              How I Contribute to Engineering Teams
+            </h2>
           </div>
 
-          <div
-            class="collab-stage"
-            id="contactCollabStage"
-            aria-hidden="true"
-          ></div>
+          <div class="pf-tracks-grid">
+            <!-- Track 1: Light Surface Card -->
+            <article class="pf-track-card" data-reveal>
+              <div class="pf-track-header">
+                <p class="pf-track-type">Industry &amp; Product Roles</p>
+                <div class="pf-track-headline">
+                  <h3>AI &amp; ML Intern</h3>
+                  <span class="pf-track-period">2026 &middot; Remote / On-site</span>
+                </div>
+                <p class="pf-track-desc">
+                  Ready to join product or applied-AI teams building reliable LLM workflows,
+                  retrieval engines, and full-stack user interfaces.
+                </p>
+              </div>
 
-          <div class="m-contact-inner">
-            <div class="m-contact-copy">
-              <h2 class="m-contact-lead" id="contact-hd">
-                Have an AI project, internship, or research collaboration in
-                mind? Let's bring your vision to life.
+              <div class="pf-track-divider" aria-hidden="true"></div>
+
+              <div class="pf-track-body">
+                <p class="pf-track-subhead">What I Bring:</p>
+                <ul class="pf-track-list">
+                  <li>Hybrid local Llama 3.1 &amp; Gemini AI pipeline implementation</li>
+                  <li>Neo4j knowledge graphs &amp; pgvector semantic search</li>
+                  <li>Next.js, React 19, TypeScript &amp; FastAPI full-stack shipping</li>
+                  <li>Pre-LLM RBAC/ACL governance &amp; citation grounding</li>
+                  <li>Figma-to-production responsive UI/UX execution</li>
+                </ul>
+              </div>
+
+              <a href="#contact" class="pf-btn pf-btn--full">
+                <span class="pf-btn-label">
+                  <span class="pf-btn-text-track">
+                    <span>Discuss Internship</span>
+                    <span aria-hidden="true">Discuss Internship</span>
+                  </span>
+                </span>
+                <span class="pf-btn-circle" aria-hidden="true">
+                  <span class="pf-btn-arrow-track">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </article>
+
+            <!-- Track 2: Elevated Cobalt-Glow Dark Card -->
+            <article class="pf-track-card pf-track-card--featured" data-reveal>
+              <div class="pf-track-featured-glow" aria-hidden="true"></div>
+              <div class="pf-track-header">
+                <p class="pf-track-type">Research &amp; Applied Builds</p>
+                <div class="pf-track-headline">
+                  <h3>Research Partner</h3>
+                  <span class="pf-track-period">CIT &middot; 9.2 CGPA</span>
+                </div>
+                <p class="pf-track-desc">
+                  Collaborating on explainable AI architectures, Statistical Quality Control,
+                  technical publications, and high-velocity hackathon builds.
+                </p>
+              </div>
+
+              <div class="pf-track-divider" aria-hidden="true"></div>
+
+              <div class="pf-track-body">
+                <p class="pf-track-subhead">What I Bring:</p>
+                <ul class="pf-track-list">
+                  <li>Traceable document compliance &amp; provenance modeling (TRACE)</li>
+                  <li>Organizational memory &amp; decision-evolution graphs (EchoHive)</li>
+                  <li>Statistical Process Control &amp; variance analysis (Python / R)</li>
+                  <li>1st Prize 24-hour rapid architecture &amp; live demo delivery</li>
+                  <li>Academic paper drafting, benchmarking &amp; visualization</li>
+                </ul>
+              </div>
+
+              <a href="#contact" class="pf-btn pf-btn--light pf-btn--full">
+                <span class="pf-btn-label">
+                  <span class="pf-btn-text-track">
+                    <span>Start Collaboration</span>
+                    <span aria-hidden="true">Start Collaboration</span>
+                  </span>
+                </span>
+                <span class="pf-btn-circle" aria-hidden="true">
+                  <span class="pf-btn-arrow-track">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06. PORTFON SLIDESHOW SECTION -> HONOURS & RECOGNITION CAROUSEL -->
+      <section class="pf-section pf-honours" id="awards" aria-labelledby="honours-heading">
+        <div class="collab-stage" id="honoursCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-section-head pf-section-head--split" data-reveal>
+            <div>
+              <div class="pf-kicker">
+                <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                    fill="#3458ff"
+                  />
+                </svg>
+                <span>Honours &amp; Recognition</span>
+              </div>
+              <h2 class="pf-section-title" id="honours-heading">
+                Proven Across Hackathons &amp; Research
               </h2>
-              <div class="m-contact-direct" id="contactChannels">
-                <a href="mailto:hayakreevr.2007@gmail.com"
-                  >hayakreevr.2007@gmail.com &#x2197;</a
+            </div>
+
+            <div class="pf-slider-controls" aria-label="Honours slideshow controls">
+              <button
+                type="button"
+                class="pf-slider-btn"
+                id="honourPrev"
+                aria-label="Previous honour"
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M12.5 5L7.5 10L12.5 15"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+              <button
+                type="button"
+                class="pf-slider-btn"
+                id="honourNext"
+                aria-label="Next honour"
+              >
+                <svg viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M7.5 5L12.5 10L7.5 15"
+                    stroke="currentColor"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="pf-carousel-viewport" data-reveal>
+            <div class="pf-carousel-track" id="honoursTrack">
+              <!-- Slide 1 -->
+              <article class="pf-honour-slide">
+                <div class="pf-honour-meta">
+                  <span class="pf-honour-rank">1st Prize</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Sep 2026</span>
+                </div>
+                <p class="pf-honour-quote">
+                  &ldquo;Awarded 1st Prize at the IGGNITRON 24-Hour Hackathon for architecting
+                  TRACE &mdash; an AI-powered traceable reasoning and compliance engine powered by
+                  Neo4j provenance graphs and local Llama 3.1.&rdquo;
+                </p>
+                <div class="pf-honour-footer">
+                  <div>
+                    <h3 class="pf-honour-org">IGGNITRON 24-Hour Hackathon</h3>
+                    <p class="pf-honour-sub">KPR Institute of Technology &middot; TRACE Engine</p>
+                  </div>
+                  <a
+                    href="https://trace-ten-bice.vercel.app/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pf-text-link"
+                    >Live App &#x2197;</a
+                  >
+                </div>
+              </article>
+
+              <!-- Slide 2 -->
+              <article class="pf-honour-slide">
+                <div class="pf-honour-meta">
+                  <span class="pf-honour-rank">2nd Prize</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Mar 2026</span>
+                </div>
+                <p class="pf-honour-quote">
+                  &ldquo;Presented technical research on Statistical Process Control (SPC) and
+                  industrial variance diagnostics, earning 2nd Prize for analytical rigor and
+                  practical manufacturing applicability.&rdquo;
+                </p>
+                <div class="pf-honour-footer">
+                  <div>
+                    <h3 class="pf-honour-org">Technical Paper Presentation</h3>
+                    <p class="pf-honour-sub">SNS College of Technology &middot; SPC Research</p>
+                  </div>
+                  <a
+                    href="https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="pf-text-link"
+                    >Verify Certificate &#x2197;</a
+                  >
+                </div>
+              </article>
+
+              <!-- Slide 3 -->
+              <article class="pf-honour-slide">
+                <div class="pf-honour-meta">
+                  <span class="pf-honour-rank">3rd Prize</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Apr 2026</span>
+                </div>
+                <p class="pf-honour-quote">
+                  &ldquo;Recognized with 3rd Prize at InnovatX 2026 for building the SQC Analyzer,
+                  tackling real-world fibre industry process stability and automated control-chart
+                  monitoring.&rdquo;
+                </p>
+                <div class="pf-honour-footer">
+                  <div>
+                    <h3 class="pf-honour-org">InnovatX 2026</h3>
+                    <p class="pf-honour-sub">Coimbatore Institute of Technology &middot; SQC Analyzer</p>
+                  </div>
+                  <button type="button" class="pf-text-link pf-text-link--btn" data-open-project="sqc">
+                    Read Summary
+                  </button>
+                </div>
+              </article>
+
+              <!-- Slide 4 -->
+              <article class="pf-honour-slide">
+                <div class="pf-honour-meta">
+                  <span class="pf-honour-rank">9.2 CGPA</span>
+                  <span aria-hidden="true">&middot;</span>
+                  <span>Ongoing</span>
+                </div>
+                <p class="pf-honour-quote">
+                  &ldquo;Sustaining a 9.2 / 10.0 CGPA in M.Sc Artificial Intelligence &amp; Machine
+                  Learning alongside NPTEL Elite + Silver (85%) honors in Java from IIT Kharagpur
+                  and Stanford Online ML certification.&rdquo;
+                </p>
+                <div class="pf-honour-footer">
+                  <div>
+                    <h3 class="pf-honour-org">M.Sc AI &amp; Machine Learning</h3>
+                    <p class="pf-honour-sub">Coimbatore Institute of Technology (CIT)</p>
+                  </div>
+                  <a href="#credentials" class="pf-text-link">View Credentials &#x2193;</a>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="pf-carousel-dots" id="honoursDots" role="tablist" aria-label="Select honour slide"></div>
+        </div>
+      </section>
+
+      <!-- 07. PORTFON FAQ SECTION (BLUE-GRADIENT LEFT CARD + RIGHT ACCORDION) -->
+      <section class="pf-section pf-faq" id="faq" aria-labelledby="faq-heading">
+        <div class="collab-stage" id="faqCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-faq-layout">
+            <!-- Left Sticky Gradient Card -->
+            <div class="pf-faq-card" data-reveal>
+              <div class="pf-faq-linear" aria-hidden="true"></div>
+              <div class="pf-faq-card-inner">
+                <div class="pf-kicker">
+                  <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                    <path
+                      d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                      fill="#3458ff"
+                    />
+                  </svg>
+                  <span>FAQ Questions</span>
+                </div>
+                <h2 class="pf-section-title pf-faq-title" id="faq-heading">
+                  Got questions about working together?
+                </h2>
+                <p class="pf-faq-lead">
+                  Quick answers on internship availability, AI systems architecture, stack, and
+                  credential verification.
+                </p>
+                <a href="#contact" class="pf-btn">
+                  <span class="pf-btn-label">
+                    <span class="pf-btn-text-track">
+                      <span>Get In Touch</span>
+                      <span aria-hidden="true">Get In Touch</span>
+                    </span>
+                  </span>
+                  <span class="pf-btn-circle" aria-hidden="true">
+                    <span class="pf-btn-arrow-track">
+                      <svg viewBox="0 0 20 20" fill="none">
+                        <path
+                          d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                      <svg viewBox="0 0 20 20" fill="none">
+                        <path
+                          d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                          stroke="currentColor"
+                          stroke-width="1.8"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                        />
+                      </svg>
+                    </span>
+                  </span>
+                </a>
+              </div>
+            </div>
+
+            <!-- Right Interactive Accordion -->
+            <div class="pf-faq-list" id="faqList" data-reveal>
+              <div class="pf-faq-item is-open">
+                <button
+                  type="button"
+                  class="pf-faq-trigger"
+                  aria-expanded="true"
                 >
+                  <span>What internships or collaborations are you open to?</span>
+                  <span class="pf-faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="pf-faq-panel">
+                  <p>
+                    I am actively open to AI/ML engineering internships, applied LLM &amp;
+                    knowledge-graph roles, full-stack AI product builds, and academic research
+                    collaborations &mdash; both remote and on-site across India.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pf-faq-item">
+                <button
+                  type="button"
+                  class="pf-faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>How do TRACE and EchoHive ensure explainable, grounded AI?</span>
+                  <span class="pf-faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="pf-faq-panel">
+                  <p>
+                    Both systems separate retrieval provenance from language generation. TRACE maps
+                    extracted obligations into a Neo4j knowledge graph paired with pgvector
+                    citations and local Llama 3.1 reasoning, while EchoHive enforces pre-LLM
+                    RBAC/ACL access boundaries and tracks decision evolution diffs via Cognee.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pf-faq-item">
+                <button
+                  type="button"
+                  class="pf-faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>What is your core AI, backend, and frontend technology stack?</span>
+                  <span class="pf-faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="pf-faq-panel">
+                  <p>
+                    For AI &amp; data: Python (NumPy, pandas, SciPy, Matplotlib), R, Llama 3.1 via
+                    Ollama, Gemini API, Neo4j, Cognee, and pgvector. For engineering &amp; product:
+                    Next.js, React 19, TypeScript, FastAPI, Node.js, Java, and Figma design systems.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pf-faq-item">
+                <button
+                  type="button"
+                  class="pf-faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>Can I explore live demos and verify your credentials directly?</span>
+                  <span class="pf-faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="pf-faq-panel">
+                  <p>
+                    Yes. TRACE and EchoHive are live on Vercel, the EchoHive and Cricket UI
+                    repositories are public on GitHub, and every certification below links directly
+                    to its official Coursera, NPTEL PDF, Google Drive, or Credly verification page.
+                  </p>
+                </div>
+              </div>
+
+              <div class="pf-faq-item">
+                <button
+                  type="button"
+                  class="pf-faq-trigger"
+                  aria-expanded="false"
+                >
+                  <span>What is the fastest way to reach you?</span>
+                  <span class="pf-faq-plus" aria-hidden="true"></span>
+                </button>
+                <div class="pf-faq-panel">
+                  <p>
+                    Send a message through the contact form below or email me directly at
+                    <a href="mailto:hayakreevr.2007@gmail.com" class="pf-inline-accent"
+                      >hayakreevr.2007@gmail.com</a
+                    >. You can also connect on LinkedIn or inspect code on GitHub.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 08. PORTFON BLOG GRID -> VERIFIED CREDENTIALS & CERTIFICATIONS -->
+      <section class="pf-section pf-credentials" id="credentials" aria-labelledby="creds-heading">
+        <div class="collab-stage" id="credsCollabStage" aria-hidden="true"></div>
+        <div class="pf-container">
+          <div class="pf-section-head pf-section-head--split" data-reveal>
+            <div>
+              <div class="pf-kicker">
+                <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                  <path
+                    d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                    fill="#3458ff"
+                  />
+                </svg>
+                <span>Verified Credentials</span>
+              </div>
+              <h2 class="pf-section-title" id="creds-heading">
+                Where Rigor Meets Continuous Learning
+              </h2>
+            </div>
+
+            <!-- Interactive Filter Bar (Functional Buttons) -->
+            <div class="pf-filter-bar" role="tablist" aria-label="Filter certifications">
+              <button
+                type="button"
+                class="pf-filter-btn is-active"
+                role="tab"
+                aria-selected="true"
+                data-cert-filter="all"
+              >
+                All (06)
+              </button>
+              <button
+                type="button"
+                class="pf-filter-btn"
+                role="tab"
+                aria-selected="false"
+                data-cert-filter="ai"
+              >
+                AI &amp; ML
+              </button>
+              <button
+                type="button"
+                class="pf-filter-btn"
+                role="tab"
+                aria-selected="false"
+                data-cert-filter="engineering"
+              >
+                Java &amp; Data
+              </button>
+            </div>
+          </div>
+
+          <div class="pf-certs-grid" id="certsGrid">
+            <!-- Cert 01 -->
+            <a
+              class="pf-cert-card"
+              href="https://coursera.org/verify/NMD1S71PFRBO"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="ai"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--cobalt">
+                <span class="pf-cert-issuer-mark">Stanford Online</span>
+                <span class="pf-cert-num">01</span>
+                <span class="pf-cert-hover-cta">Verify Credential &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">DeepLearning.AI &middot; Aug 9, 2026 &middot; Coursera</p>
+                <h3 class="pf-cert-title">
+                  Supervised Machine Learning: Regression and Classification
+                </h3>
+              </div>
+            </a>
+
+            <!-- Cert 02 -->
+            <a
+              class="pf-cert-card"
+              href="/assets/aistudio/NPTEL_Programming_in_java_2aa9b957.pdf"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="engineering"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--silver">
+                <span class="pf-cert-issuer-mark">NPTEL Elite + Silver</span>
+                <span class="pf-cert-num">02</span>
+                <span class="pf-cert-hover-cta">Open Certificate PDF &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">IIT Kharagpur &middot; Score 85% &middot; Jul&ndash;Oct 2026</p>
+                <h3 class="pf-cert-title">Programming in Java</h3>
+              </div>
+            </a>
+
+            <!-- Cert 03 -->
+            <a
+              class="pf-cert-card"
+              href="https://drive.google.com/file/d/1nedCwR-htSXOT5dK2lPTZacIQDbfLj9P/view?usp=sharing"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="engineering"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--navy">
+                <span class="pf-cert-issuer-mark">NPTEL Elite</span>
+                <span class="pf-cert-num">03</span>
+                <span class="pf-cert-hover-cta">Verify Certificate &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">IIT Kanpur &middot; Score 67% &middot; Apr 2026</p>
+                <h3 class="pf-cert-title">
+                  Exploratory Data Analysis for Data Science with R Software
+                </h3>
+              </div>
+            </a>
+
+            <!-- Cert 04 -->
+            <a
+              class="pf-cert-card"
+              href="https://www.credly.com/badges/69a96b55-9ee5-4b5a-a437-7433109b2986"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="ai"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--periwinkle">
+                <span class="pf-cert-issuer-mark">IBM SkillsBuild</span>
+                <span class="pf-cert-num">04</span>
+                <span class="pf-cert-hover-cta">View Credly Badge &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">IBM SkillsBuild &middot; Jan 24, 2026 &middot; Credly</p>
+                <h3 class="pf-cert-title">Artificial Intelligence Fundamentals</h3>
+              </div>
+            </a>
+
+            <!-- Cert 05 -->
+            <a
+              class="pf-cert-card"
+              href="https://www.credly.com/badges/3bf5cb6c-a135-4219-8d81-fc0b98d687bd"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="ai"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--slate">
+                <span class="pf-cert-issuer-mark">IBM SkillsBuild</span>
+                <span class="pf-cert-num">05</span>
+                <span class="pf-cert-hover-cta">View Credly Badge &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">IBM SkillsBuild &middot; Jan 25, 2026 &middot; Credly</p>
+                <h3 class="pf-cert-title">Getting Started with Artificial Intelligence</h3>
+              </div>
+            </a>
+
+            <!-- Cert 06 -->
+            <a
+              class="pf-cert-card"
+              href="https://www.credly.com/go/SZhRx6cC"
+              target="_blank"
+              rel="noopener noreferrer"
+              data-cert-cat="ai"
+              data-reveal
+            >
+              <div class="pf-cert-visual pf-cert-visual--obsidian">
+                <span class="pf-cert-issuer-mark">IBM SkillsBuild</span>
+                <span class="pf-cert-num">06</span>
+                <span class="pf-cert-hover-cta">View Credly Badge &#x2197;</span>
+              </div>
+              <div class="pf-cert-body">
+                <p class="pf-cert-meta">IBM SkillsBuild &middot; Feb 1, 2026 &middot; Credly</p>
+                <h3 class="pf-cert-title">AI Literacy</h3>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- 09. PORTFON SIGNATURE BLUE-GRADIENT FOOTER & CONTACT -->
+    <footer class="pf-footer" id="contact" role="contentinfo">
+      <div class="pf-footer-glow" aria-hidden="true"></div>
+      <div class="collab-stage" id="footerCollabStage" aria-hidden="true"></div>
+      <div class="pf-container pf-footer-container">
+        <div class="pf-footer-top">
+          <div class="pf-footer-lead" data-reveal>
+            <div class="pf-kicker">
+              <svg class="pf-kicker-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+                <path
+                  d="M10 2L12.1 7.9L18 10L12.1 12.1L10 18L7.9 12.1L2 10L7.9 7.9L10 2Z"
+                  fill="#3458ff"
+                />
+              </svg>
+              <span>Get In Touch</span>
+            </div>
+            <h2 class="pf-footer-headline">Ready To Start Something Great?</h2>
+            <p class="pf-footer-sub">
+              Have an AI engineering internship, research collaboration, or intelligent product idea
+              in mind? Let&rsquo;s build something clear, grounded, and useful.
+            </p>
+
+            <div class="pf-footer-direct">
+              <a href="mailto:hayakreevr.2007@gmail.com" class="pf-btn">
+                <span class="pf-btn-label">
+                  <span class="pf-btn-text-track">
+                    <span>Email Hayakreev</span>
+                    <span aria-hidden="true">Email Hayakreev</span>
+                  </span>
+                </span>
+                <span class="pf-btn-circle" aria-hidden="true">
+                  <span class="pf-btn-arrow-track">
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                    <svg viewBox="0 0 20 20" fill="none">
+                      <path
+                        d="M5.5 14.5L14.5 5.5M14.5 5.5H7.5M14.5 5.5V12.5"
+                        stroke="currentColor"
+                        stroke-width="1.8"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                </span>
+              </a>
+
+              <div class="pf-footer-socials">
+                <a href="mailto:hayakreevr.2007@gmail.com">hayakreevr.2007@gmail.com</a>
+                <span aria-hidden="true">&middot;</span>
                 <a
                   href="https://linkedin.com/in/hayakreev-raja-a54508395"
                   target="_blank"
                   rel="noopener noreferrer"
                   >LinkedIn &#x2197;</a
                 >
+                <span aria-hidden="true">&middot;</span>
                 <a
                   href="https://github.com/hayk015"
                   target="_blank"
@@ -741,195 +1641,87 @@
                 >
               </div>
             </div>
+          </div>
 
-            <div class="m-contact-glass">
-              <p class="m-mono-kicker m-center">contact me.26</p>
-              <form
-                class="m-form"
-                id="contactForm"
-                novalidate
-                aria-label="Send a message to Hayakreev Raja"
-              >
-                <div class="m-form-2">
-                  <div class="m-field">
-                    <label for="firstName">First name</label>
-                    <input
-                      id="firstName"
-                      type="text"
-                      placeholder="Alex"
-                      required
-                      autocomplete="given-name"
-                    />
-                  </div>
-                  <div class="m-field">
-                    <label for="lastName">Last name</label>
-                    <input
-                      id="lastName"
-                      type="text"
-                      placeholder="Morgan"
-                      autocomplete="family-name"
-                    />
-                  </div>
-                </div>
-                <div class="m-field">
-                  <label for="senderEmail">Email</label>
+          <!-- Contact Form Card -->
+          <div class="pf-contact-card" data-reveal>
+            <form
+              class="pf-form"
+              id="contactForm"
+              novalidate
+              aria-label="Send a message to Hayakreev Raja"
+            >
+              <div class="pf-form-row">
+                <div class="pf-field">
+                  <label for="firstName">First name</label>
                   <input
-                    id="senderEmail"
-                    type="email"
-                    placeholder="alex@company.com"
+                    id="firstName"
+                    name="firstName"
+                    type="text"
+                    placeholder="Alex"
                     required
-                    autocomplete="email"
+                    autocomplete="given-name"
                   />
                 </div>
-                <div class="m-field">
-                  <label for="projectNote">Message</label>
-                  <textarea
-                    id="projectNote"
-                    rows="3"
-                    placeholder="Tell me about the role, research topic, or AI system..."
-                    required
-                  ></textarea>
+                <div class="pf-field">
+                  <label for="lastName">Last name</label>
+                  <input
+                    id="lastName"
+                    name="lastName"
+                    type="text"
+                    placeholder="Morgan"
+                    autocomplete="family-name"
+                  />
                 </div>
-                <button
-                  type="submit"
-                  class="m-form-submit"
-                  id="contactSubmitBtn"
-                >
-                  Submit
-                </button>
-                <p
-                  class="m-form-status"
-                  id="formStatus"
-                  role="status"
-                  aria-live="polite"
-                ></p>
-              </form>
-            </div>
+              </div>
+
+              <div class="pf-field">
+                <label for="senderEmail">Email</label>
+                <input
+                  id="senderEmail"
+                  name="senderEmail"
+                  type="email"
+                  placeholder="alex@company.com"
+                  required
+                  autocomplete="email"
+                />
+              </div>
+
+              <div class="pf-field">
+                <label for="projectNote">Message</label>
+                <textarea
+                  id="projectNote"
+                  name="projectNote"
+                  rows="3"
+                  placeholder="Tell me about the internship, research topic, or AI project..."
+                  required
+                ></textarea>
+              </div>
+
+              <button type="submit" class="pf-submit-btn" id="contactSubmitBtn">
+                Send Message
+              </button>
+              <p class="pf-form-status" id="formStatus" role="status" aria-live="polite"></p>
+            </form>
           </div>
         </div>
-      </section>
 
-      <!-- 08. MAGNETTO FOOTER CAPSULE (#161616, 156px radius) + CONDUIT POINTER SHOWCASE -->
-      <footer class="m-shell m-shell--footer" id="collabFooter" role="contentinfo">
-        <div class="m-capsule m-capsule--footer">
-          <div
-            class="collab-stage"
-            id="footerCollabStage"
-            aria-hidden="true"
-          ></div>
+        <div class="pf-footer-line" aria-hidden="true"></div>
 
-          <div class="collab-footer-top">
-            <div class="collab-footer-lead">
-              <p class="m-mono-kicker">stay connected.26</p>
-              <h2
-                class="collab-footer-title"
-                id="footerHeadline"
-                aria-label="Let's build intelligent systems."
-              >
-                Let's build<br />intelligent systems.
-              </h2>
-              <p class="collab-footer-sub" id="footerSub">
-                M.Sc AI &amp; ML student at CIT Coimbatore building explainable
-                AI engines, knowledge graphs, and responsive web applications.
-              </p>
-              <a
-                class="collab-footer-cta"
-                id="footerCta"
-                href="mailto:hayakreevr.2007@gmail.com"
-              >
-                <span>Start a conversation</span>
-                <span class="collab-footer-cta-arrow" aria-hidden="true"
-                  >&#x2197;</span
-                >
-              </a>
-            </div>
+        <div class="pf-footer-bottom">
+          <nav class="pf-footer-nav" aria-label="Footer navigation">
+            <a href="#hero">Home</a>
+            <a href="#about">About</a>
+            <a href="#projects">Projects</a>
+            <a href="#capabilities">Capabilities</a>
+            <a href="#credentials">Credentials</a>
+            <a href="#faq">FAQ</a>
+          </nav>
 
-            <div class="collab-footer-cols">
-              <div class="collab-footer-col" data-collab-col="sitemap">
-                <h3 class="collab-col-hd">Sitemap</h3>
-                <ul class="collab-col-list">
-                  <li><a href="#hero">Home</a></li>
-                  <li>
-                    <a href="#projects">Projects <span>(04)</span></a>
-                  </li>
-                  <li><a href="#about">About</a></li>
-                  <li>
-                    <a href="#capabilities">Capabilities <span>(04)</span></a>
-                  </li>
-                  <li>
-                    <a href="#credentials">Credentials <span>(06)</span></a>
-                  </li>
-                  <li><a href="#contact">Contact</a></li>
-                </ul>
-              </div>
-
-              <div class="collab-footer-col" data-collab-col="projects">
-                <h3 class="collab-col-hd">Selected Work</h3>
-                <ul class="collab-col-list">
-                  <li>
-                    <a
-                      href="https://trace-ten-bice.vercel.app/"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >TRACE Engine</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      href="https://echo-hive-five.vercel.app"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >EchoHive AI</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      href="https://github.com/hayk015/Cricket-website-UI"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >Cricket UI/UX</a
-                    >
-                  </li>
-                </ul>
-              </div>
-
-              <div class="collab-footer-col" data-collab-col="social">
-                <h3 class="collab-col-hd">Social Media</h3>
-                <ul class="collab-col-list">
-                  <li>
-                    <a
-                      href="https://github.com/hayk015"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >GitHub</a
-                    >
-                  </li>
-                  <li>
-                    <a
-                      href="https://linkedin.com/in/hayakreev-raja-a54508395"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      >LinkedIn</a
-                    >
-                  </li>
-                  <li>
-                    <a href="mailto:hayakreevr.2007@gmail.com">Email</a>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <div class="collab-wordmark-band">
-            <div class="collab-wordmark" id="footerWordmark" aria-hidden="true">
-              HAYAKREEV
-            </div>
-          </div>
-
-          <div class="collab-footer-bottom">
-            <span class="foot-copy"
-              >&copy; 2026 HAYAKREEV RAJA. All rights reserved.</span
-            >
+          <div class="pf-footer-meta-right">
+            <p class="pf-copyright">
+              &copy; 2026 Hayakreev Raja &middot; Coimbatore, India
+            </p>
             <button
               type="button"
               class="collab-replay-btn"
@@ -940,8 +1732,40 @@
             </button>
           </div>
         </div>
-      </footer>
-    </main>
+      </div>
+    </footer>
+
+    <!-- PROJECT CASE STUDY LIGHTBOX MODAL -->
+    <div
+      class="pf-modal-backdrop"
+      id="projectModal"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="pf-modal-dialog">
+        <button
+          type="button"
+          class="pf-modal-close"
+          id="modalCloseBtn"
+          aria-label="Close project details"
+        >
+          &#x2715;
+        </button>
+        <div class="pf-modal-media">
+          <img id="modalImg" src="" alt="" referrerpolicy="no-referrer" />
+        </div>
+        <div class="pf-modal-content">
+          <p class="pf-modal-meta" id="modalMeta"></p>
+          <h3 class="pf-modal-title" id="modalTitle"></h3>
+          <p class="pf-modal-desc" id="modalDesc"></p>
+          <ul class="pf-modal-highlights" id="modalHighlights"></ul>
+          <p class="pf-modal-stack" id="modalStack"></p>
+          <div class="pf-modal-links" id="modalLinks"></div>
+        </div>
+      </div>
+    </div>
 
     <script src="port.js"></script>
   </body>

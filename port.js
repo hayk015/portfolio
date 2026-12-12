@@ -1,335 +1,202 @@
-"use strict";
+(() => {
+  "use strict";
 
-(function () {
-  var prefersReducedMotion =
-    window.matchMedia &&
-    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const prefersReducedMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+  ).matches;
 
-  /* ================================================================
-     1. SUBTLE FINE-POINTER CURSOR
-     ================================================================ */
-  (function initCustomCursor() {
-    var outer = document.getElementById("cursorOuter");
-    var dot = document.getElementById("cursorDot");
-    var isFinePointer =
-      window.matchMedia && window.matchMedia("(pointer: fine)").matches;
-
-    if (!outer || !dot || !isFinePointer || prefersReducedMotion) {
-      if (outer) outer.style.display = "none";
-      if (dot) dot.style.display = "none";
-      return;
-    }
-
-    var mx = window.innerWidth / 2;
-    var my = window.innerHeight / 2;
-    var ox = mx;
-    var oy = my;
-    var visible = false;
-
-    outer.style.opacity = "0";
-    dot.style.opacity = "0";
-
-    document.addEventListener(
-      "mousemove",
-      function (e) {
-        mx = e.clientX;
-        my = e.clientY;
-        dot.style.left = mx + "px";
-        dot.style.top = my + "px";
-        if (!visible) {
-          visible = true;
-          outer.style.opacity = "";
-          dot.style.opacity = "1";
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener("mouseleave", function () {
-      visible = false;
-      outer.style.opacity = "0";
-      dot.style.opacity = "0";
-    });
-
-    function tickCursor() {
-      ox += (mx - ox) * 0.16;
-      oy += (my - oy) * 0.16;
-      outer.style.left = ox + "px";
-      outer.style.top = oy + "px";
-      requestAnimationFrame(tickCursor);
-    }
-    requestAnimationFrame(tickCursor);
-
-    var interactiveSelector =
-      "a, button, input, textarea, [role='tab'], .m-proj-card, .m-jcard";
-
-    document.addEventListener(
-      "mouseover",
-      function (e) {
-        if (e.target && e.target.closest(interactiveSelector)) {
-          outer.classList.add("hov");
-        }
-      },
-      { passive: true }
-    );
-
-    document.addEventListener(
-      "mouseout",
-      function (e) {
-        if (e.target && e.target.closest(interactiveSelector)) {
-          outer.classList.remove("hov");
-        }
-      },
-      { passive: true }
-    );
-  })();
-
-  /* ================================================================
-     2. MAGNETTO FLOATING FROSTED-GLASS BOTTOM NAVIGATION DOCK
-     ================================================================ */
-  (function initBottomDock() {
-    var menuBtn = document.getElementById("dockMenuBtn");
-    var mobileMenu = document.getElementById("dockMobileMenu");
-    var mobileLinks = mobileMenu
-      ? Array.prototype.slice.call(mobileMenu.querySelectorAll(".dock-m-link"))
-      : [];
-    var dockLinks = Array.prototype.slice.call(
-      document.querySelectorAll(".dock-link")
-    );
-
-    function setMobileOpen(open) {
-      if (!menuBtn || !mobileMenu) return;
-      mobileMenu.classList.toggle("open", open);
-      menuBtn.setAttribute("aria-expanded", String(open));
-      menuBtn.textContent = open ? "Close" : "Menu";
-      mobileLinks.forEach(function (link) {
-        link.setAttribute("tabindex", open ? "0" : "-1");
-      });
-    }
-
-    if (menuBtn && mobileMenu) {
-      menuBtn.addEventListener("click", function () {
-        var isOpen = mobileMenu.classList.contains("open");
-        setMobileOpen(!isOpen);
-      });
-
-      mobileLinks.forEach(function (link) {
-        link.addEventListener("click", function () {
-          setMobileOpen(false);
-        });
-      });
-
-      document.addEventListener("keydown", function (e) {
-        if (e.key === "Escape" && mobileMenu.classList.contains("open")) {
-          setMobileOpen(false);
-          menuBtn.focus();
-        }
-      });
-
-      document.addEventListener("click", function (e) {
-        if (!mobileMenu.classList.contains("open")) return;
-        if (
-          !mobileMenu.contains(e.target) &&
-          !menuBtn.contains(e.target)
-        ) {
-          setMobileOpen(false);
-        }
-      });
-    }
-
-    /* Active dock link spy */
-    var sectionIds = [
-      "hero",
-      "projects",
-      "about",
-      "capabilities",
-      "credentials",
-      "contact",
-    ];
-    var sections = sectionIds
-      .map(function (id) {
-        return document.getElementById(id);
-      })
-      .filter(Boolean);
-
-    function setActiveDock(id) {
-      dockLinks.forEach(function (link) {
-        var matches = link.getAttribute("href") === "#" + id;
-        link.classList.toggle("active", matches);
-        if (matches) {
-          link.setAttribute("aria-current", "page");
-        } else {
-          link.removeAttribute("aria-current");
-        }
-      });
-    }
-
-    if ("IntersectionObserver" in window && sections.length > 0) {
-      var visibleRatios = {};
-      var spyObserver = new IntersectionObserver(
-        function (entries) {
-          entries.forEach(function (entry) {
-            visibleRatios[entry.target.id] = entry.isIntersecting
-              ? entry.intersectionRatio
-              : 0;
-          });
-          var bestId = null;
-          var bestRatio = 0;
-          sectionIds.forEach(function (id) {
-            if ((visibleRatios[id] || 0) > bestRatio) {
-              bestRatio = visibleRatios[id];
-              bestId = id;
-            }
-          });
-          if (bestId) setActiveDock(bestId);
-        },
-        {
-          threshold: [0.1, 0.25, 0.45, 0.65],
-          rootMargin: "-10% 0px -25% 0px",
-        }
-      );
-
-      sections.forEach(function (sec) {
-        spyObserver.observe(sec);
-      });
-    }
-  })();
-
-  /* ================================================================
-     3. INTERACTIVE CAPABILITIES SWITCHER (LEFT 156px CAPSULE)
-     ================================================================ */
-  var CAPABILITY_DATA = {
-    ai: {
-      img: "/src/assets/images/capability_ai_systems_1796663746805.jpg",
-      alt: "Optical prism monolith representing AI, ML, and LLM reasoning pipelines",
-      desc:
-        "Hybrid local Llama 3.1 & Gemini reasoning pipelines, Ollama runtime, Python ML (NumPy, pandas, SciPy, Matplotlib), supervised learning, and Statistical Process Control.",
-      stack: "Python · Llama 3.1 · Gemini API · Ollama · SciPy · R",
-      accent: "#0099ff",
-    },
-    fullstack: {
-      img: "/src/assets/images/capability_design_craft_1796663747435.jpg",
-      alt: "Minimal brushed aluminum studio architecture representing full-stack web engineering",
-      desc:
-        "Production-grade TypeScript & Java software built with React 19, Next.js, FastAPI, and Node.js — featuring RBAC/ACL enforcement, streaming AI responses, and responsive performance.",
-      stack: "Next.js · React 19 · TypeScript · Java · FastAPI · Node.js",
-      accent: "#059669",
-    },
-    graphs: {
+  /* --------------------------------------------------------------------------
+     1. PROJECT CASE STUDY DATA (for interactive Architecture Lightbox Modal)
+     -------------------------------------------------------------------------- */
+  const PROJECTS = {
+    trace: {
+      meta: "Sep 2026 · 1st Prize — IGGNITRON 24-Hour Hackathon (KPR Institute of Technology)",
+      title: "TRACE — Traceable Reasoning & Compliance Engine",
       img: "/src/assets/images/project_trace_engine_1796663742614.jpg",
-      alt: "Luminous 3D knowledge graph representing Neo4j, Cognee, and pgvector provenance",
-      desc:
-        "Citation-grounded knowledge graphs and hybrid semantic search combining Neo4j provenance, Cognee memory layers, PostgreSQL pgvector embeddings, and clause-level auditability.",
-      stack: "Neo4j · Cognee · PostgreSQL · pgvector · Graph RAG · SQL",
-      accent: "#8b5cf6",
+      alt: "TRACE compliance engine knowledge graph artwork",
+      desc: "An enterprise AI system engineered in 24 hours for regulatory document intelligence, automated obligation extraction, and verifiable graph-backed compliance reasoning.",
+      highlights: [
+        "Extracts regulatory obligations from unstructured policies into structured Neo4j provenance graphs.",
+        "Runs hybrid local Llama 3.1 reasoning paired with pgvector passage citations to prevent ungrounded answers.",
+        "Includes an interactive Compliance Copilot built with Next.js, TypeScript, and FastAPI."
+      ],
+      stack: "Next.js · TypeScript · FastAPI · Llama 3.1 · Ollama · Neo4j · pgvector",
+      links: [
+        { label: "Open Live App ↗", href: "https://trace-ten-bice.vercel.app/", primary: true }
+      ]
     },
-    design: {
+    echohive: {
+      meta: "Dec 2026 · Live Deployed AI Organizational Memory Platform",
+      title: "EchoHive — Citation-Grounded Org Memory AI",
+      img: "/src/assets/images/project_echohive_memory_1796663744993.jpg",
+      alt: "EchoHive organizational memory timeline artwork",
+      desc: "A secure organizational memory engine that preserves team decisions across projects with strict access control enforced prior to LLM retrieval.",
+      highlights: [
+        "Pre-LLM dataset RBAC/ACL enforcement ensures private team records never leak into unauthorized prompts.",
+        "3-lane git-style decision history with evolution diffs showing how and why engineering choices changed.",
+        "Cross-project Echo precedent discovery powered by Cognee semantic graphs, pgvector, and Gemini AI."
+      ],
+      stack: "React 19 · TypeScript · Node.js · Gemini AI · PostgreSQL · pgvector · Cognee",
+      links: [
+        { label: "Open Live App ↗", href: "https://echo-hive-five.vercel.app", primary: true },
+        { label: "View on GitHub ↗", href: "https://github.com/Nimaai2007/Echo-Hive", primary: false }
+      ]
+    },
+    cricket: {
+      meta: "Nov 2025 · Responsive UI/UX Design System & Frontend Build",
+      title: "Cricket Platform — Multi-Device UI/UX",
       img: "/src/assets/images/project_cricket_ui_1796663745566.jpg",
-      alt: "Modular isometric interface cards representing Figma design systems and UI/UX craft",
-      desc:
-        "End-to-end interface architecture from Figma wireframes and modular design systems to fluid, accessible multi-breakpoint web experiences with deliberate motion choreography.",
-      stack: "Figma · Design Systems · Prototyping · Accessibility · Motion",
-      accent: "#f97316",
+      alt: "Cricket platform UI/UX responsive design system",
+      desc: "End-to-end product design and frontend implementation for a modern cricket information platform covering match centers, schedules, rankings, and dense scorecards.",
+      highlights: [
+        "Designed modular component libraries in Figma with consistent typography, spacing, and scorecard hierarchy.",
+        "Engineered fluid layouts for desktop, tablet, and mobile viewports without horizontal overflow.",
+        "Focused on scannable live match data and clear navigation across fixtures and team analytics."
+      ],
+      stack: "Figma · Design Systems · HTML5 · CSS3 · JavaScript · Responsive Web",
+      links: [
+        { label: "View on GitHub ↗", href: "https://github.com/hayk015/Cricket-website-UI", primary: true }
+      ]
     },
+    sqc: {
+      meta: "Apr 2026 · 3rd Prize InnovatX CIT · 2nd Prize Paper Presentation (SNS)",
+      title: "SQC Analyzer — Statistical Quality Control AI",
+      img: "/src/assets/images/capability_ai_systems_1796663746805.jpg",
+      alt: "SQC Analyzer statistical process control precision grid",
+      desc: "An applied statistical analytics engine designed to monitor real-world fibre industry process stability, variance shifts, and control-chart anomalies.",
+      highlights: [
+        "Automates X-bar, R-chart, and variance tracking diagnostics for continuous industrial quality assurance.",
+        "Earned 3rd Prize at InnovatX 2026 (CIT Coimbatore) and 2nd Prize for SPC research paper at SNS College of Technology.",
+        "Implemented with Python scientific libraries (SciPy, NumPy, pandas) and R statistical modeling."
+      ],
+      stack: "Python · SciPy · NumPy · pandas · R · Statistical Process Control",
+      links: [
+        {
+          label: "Verify Research Certificate ↗",
+          href: "https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing",
+          primary: true
+        }
+      ]
+    }
   };
 
-  function activateCapability(key, withPing) {
-    var data = CAPABILITY_DATA[key];
-    if (!data) return;
+  /* --------------------------------------------------------------------------
+     2. HEADER SCROLL GLASS + ACTIVE NAV SPY + MOBILE MENU
+     -------------------------------------------------------------------------- */
+  const header = document.getElementById("siteHeader");
+  const navLinks = Array.from(document.querySelectorAll(".pf-nav-link"));
+  const mobileMenuBtn = document.getElementById("mobileMenuBtn");
+  const mobileDrawer = document.getElementById("mobileDrawer");
 
-    var tabs = Array.prototype.slice.call(
-      document.querySelectorAll("#capTabs .m-cap-btn")
-    );
-    var imgEl = document.getElementById("capImage");
-    var descEl = document.getElementById("capDesc");
-    var stackEl = document.getElementById("capStack");
-    var copyBlock = document.getElementById("capCopyBlock");
-
-    tabs.forEach(function (btn) {
-      var active = btn.getAttribute("data-cap") === key;
-      btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-selected", String(active));
-    });
-
-    if (imgEl && imgEl.getAttribute("src") !== data.img) {
-      imgEl.style.opacity = "0.25";
-      window.setTimeout(function () {
-        imgEl.setAttribute("src", data.img);
-        imgEl.setAttribute("alt", data.alt);
-        imgEl.style.opacity = "1";
-      }, 110);
-    }
-
-    if (descEl) descEl.textContent = data.desc;
-    if (stackEl) stackEl.textContent = data.stack;
-
-    if (withPing && copyBlock) {
-      copyBlock.style.setProperty("--ping-color", data.accent);
-      copyBlock.classList.add("collab-ping");
-      window.setTimeout(function () {
-        copyBlock.classList.remove("collab-ping");
-      }, 420);
-    }
+  function syncHeaderScroll() {
+    if (!header) return;
+    header.classList.toggle("is-scrolled", window.scrollY > 24);
   }
 
-  (function initCapabilitiesTabs() {
-    var tabs = Array.prototype.slice.call(
-      document.querySelectorAll("#capTabs .m-cap-btn")
-    );
-    tabs.forEach(function (btn) {
-      btn.addEventListener("click", function () {
-        var key = btn.getAttribute("data-cap");
-        activateCapability(key, true);
-      });
+  function closeMobileDrawer() {
+    if (!mobileMenuBtn || !mobileDrawer) return;
+    mobileMenuBtn.setAttribute("aria-expanded", "false");
+    mobileDrawer.hidden = true;
+  }
+
+  if (mobileMenuBtn && mobileDrawer) {
+    mobileMenuBtn.addEventListener("click", () => {
+      const isOpen = mobileMenuBtn.getAttribute("aria-expanded") === "true";
+      mobileMenuBtn.setAttribute("aria-expanded", String(!isOpen));
+      mobileDrawer.hidden = isOpen;
     });
-  })();
 
-  /* ================================================================
-     4. TABULAR METRICS COUNTER (RIGHT 156px CAPSULE)
-     ================================================================ */
-  var metricsAnimated = false;
+    mobileDrawer.querySelectorAll("a").forEach((link) => {
+      link.addEventListener("click", closeMobileDrawer);
+    });
+  }
 
-  function animateMetrics() {
-    if (metricsAnimated) return;
-    metricsAnimated = true;
+  // Active nav highlight based on visible section
+  const spySections = navLinks
+    .map((link) => {
+      const id = link.getAttribute("href")?.replace("#", "");
+      return id ? { id, el: document.getElementById(id), link } : null;
+    })
+    .filter((item) => item && item.el);
 
-    var nodes = Array.prototype.slice.call(
-      document.querySelectorAll("#metricsBand .stat-num")
-    );
-    if (!nodes.length) return;
-
-    function formatValue(val, decimals, pad, suffix) {
-      var out = decimals > 0 ? val.toFixed(decimals) : String(Math.round(val));
-      if (pad > 0 && decimals === 0) {
-        while (out.length < pad) out = "0" + out;
+  function updateActiveNav() {
+    const scrollPos = window.scrollY + 180;
+    let current = null;
+    for (const item of spySections) {
+      if (item.el.offsetTop <= scrollPos) {
+        current = item;
       }
-      return out + (suffix || "");
     }
+    navLinks.forEach((l) => l.classList.remove("is-active"));
+    if (current) current.link.classList.add("is-active");
+  }
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      syncHeaderScroll();
+      updateActiveNav();
+    },
+    { passive: true }
+  );
+  syncHeaderScroll();
+  updateActiveNav();
+
+  /* --------------------------------------------------------------------------
+     3. SUBTLE HERO PARALLAX ON SCROLL (COMPOSITOR-ONLY TRANSFORM)
+     -------------------------------------------------------------------------- */
+  const heroDisplayWord = document.getElementById("heroDisplayWord");
+  const heroArch = document.querySelector(".pf-hero-arch-frame");
+
+  if (!prefersReducedMotion && heroDisplayWord && heroArch) {
+    let ticking = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (ticking) return;
+        ticking = true;
+        window.requestAnimationFrame(() => {
+          const y = Math.min(window.scrollY, 600);
+          heroDisplayWord.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
+          heroArch.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
+          ticking = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  /* --------------------------------------------------------------------------
+     4. SCROLL REVEAL & COUNTER COUNT-UP
+     -------------------------------------------------------------------------- */
+  function animateCounter(el) {
+    if (el.dataset.counted === "1") return;
+    el.dataset.counted = "1";
+
+    const target = parseFloat(el.dataset.target || "0");
+    const decimals = parseInt(el.dataset.dec || "0", 10);
+    const pad = parseInt(el.dataset.pad || "0", 10);
 
     if (prefersReducedMotion) {
-      nodes.forEach(function (el) {
-        var target = parseFloat(el.getAttribute("data-target") || "0");
-        var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
-        var pad = parseInt(el.getAttribute("data-pad") || "0", 10);
-        var suffix = el.getAttribute("data-suffix") || "";
-        el.textContent = formatValue(target, dec, pad, suffix);
-      });
+      let text = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
+      if (pad > 0 && decimals === 0) text = text.padStart(pad, "0");
+      el.textContent = text;
       return;
     }
 
-    var duration = 1050;
-    var start = performance.now();
+    const duration = 900;
+    const start = performance.now();
 
     function step(now) {
-      var progress = Math.min(1, (now - start) / duration);
-      var eased = 1 - Math.pow(1 - progress, 3);
-      nodes.forEach(function (el) {
-        var target = parseFloat(el.getAttribute("data-target") || "0");
-        var dec = parseInt(el.getAttribute("data-dec") || "0", 10);
-        var pad = parseInt(el.getAttribute("data-pad") || "0", 10);
-        var suffix = el.getAttribute("data-suffix") || "";
-        el.textContent = formatValue(target * eased, dec, pad, suffix);
-      });
+      const progress = Math.min((now - start) / duration, 1);
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const value = target * eased;
+      let formatted =
+        decimals > 0 ? value.toFixed(decimals) : String(Math.round(value));
+      if (pad > 0 && decimals === 0) {
+        formatted = formatted.padStart(pad, "0");
+      }
+      el.textContent = formatted;
       if (progress < 1) {
         requestAnimationFrame(step);
       }
@@ -337,1087 +204,711 @@
     requestAnimationFrame(step);
   }
 
-  /* ================================================================
-     5. CONTACT FORM VALIDATION & MAILTO HANDOFF
-     ================================================================ */
-  (function initContactForm() {
-    var form = document.getElementById("contactForm");
-    var statusEl = document.getElementById("formStatus");
-    if (!form || !statusEl) return;
+  const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+  if ("IntersectionObserver" in window && !prefersReducedMotion) {
+    document.documentElement.classList.add("js-anim");
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
+    const revealObserver = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("is-visible");
+            entry.target.querySelectorAll(".pf-count").forEach(animateCounter);
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+    );
 
-      var firstName = (
-        document.getElementById("firstName").value || ""
-      ).trim();
-      var lastName = (document.getElementById("lastName").value || "").trim();
-      var email = (document.getElementById("senderEmail").value || "").trim();
-      var note = (document.getElementById("projectNote").value || "").trim();
+    revealEls.forEach((el) => revealObserver.observe(el));
 
-      if (!firstName) {
-        statusEl.textContent = "Please enter your first name.";
-        document.getElementById("firstName").focus();
-        return;
-      }
-      if (!email || email.indexOf("@") < 1 || email.indexOf(".") < 3) {
-        statusEl.textContent = "Please enter a valid email address.";
-        document.getElementById("senderEmail").focus();
-        return;
-      }
-      if (!note) {
-        statusEl.textContent = "Please include a short message.";
-        document.getElementById("projectNote").focus();
-        return;
-      }
+    // Trigger immediately visible counters
+    document.querySelectorAll(".pf-hero .pf-count").forEach(animateCounter);
+  } else {
+    revealEls.forEach((el) => el.classList.add("is-visible"));
+    document.querySelectorAll(".pf-count").forEach(animateCounter);
+  }
 
-      var fullName = lastName ? firstName + " " + lastName : firstName;
-      var subject = encodeURIComponent(
-        "Portfolio Inquiry from " + fullName
-      );
-      var body = encodeURIComponent(
-        "Hi Hayakreev,\n\n" +
-          note +
-          "\n\nBest regards,\n" +
-          fullName +
-          "\n" +
-          email
-      );
-
-      statusEl.textContent =
-        "Draft prepared for hayakreevr.2007@gmail.com — opening mail client...";
-
-      var mailLink = document.createElement("a");
-      mailLink.href =
-        "mailto:hayakreevr.2007@gmail.com?subject=" + subject + "&body=" + body;
-      mailLink.style.display = "none";
-      document.body.appendChild(mailLink);
-      mailLink.click();
-      document.body.removeChild(mailLink);
+  /* --------------------------------------------------------------------------
+     5. INTERACTIVE CORE CAPABILITIES EXPANDABLE DECK
+     -------------------------------------------------------------------------- */
+  const servicePanels = Array.from(document.querySelectorAll(".pf-service-panel"));
+  function activateService(index) {
+    servicePanels.forEach((panel, i) => {
+      const active = i === index;
+      panel.classList.toggle("is-active", active);
+      panel.setAttribute("aria-selected", String(active));
     });
-  })();
-
-  /* ================================================================
-     6. CONTENT-WIDE COLLABORATIVE MULTI-POINTER ENGINE
-     Figma/Conduit-style I-beam typing carets, multi-agent arrow cursors,
-     live drag-selection bounding boxes (W x H + 4 corner handles),
-     and hot-pink vertical wipe guide.
-     ================================================================ */
-  var CURSOR_SVG =
-    '<svg class="collab-cursor-svg" viewBox="0 0 24 24" fill="none" aria-hidden="true">' +
-    '<path d="M4.2 3.2L19.6 10.7L12.6 12.8L10.3 19.7L4.2 3.2Z" fill="currentColor" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>' +
-    "</svg>";
-
-  function easeOutCubic(t) {
-    return 1 - Math.pow(1 - t, 3);
   }
 
-  function easeInOutCubic(t) {
-    return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-  }
-
-  function createStageController(stageEl) {
-    var timers = [];
-    var rafs = [];
-    var cancelled = false;
-    var activeRunId = 0;
-
-    function clearStage() {
-      cancelled = true;
-      activeRunId += 1;
-      timers.forEach(function (id) {
-        clearTimeout(id);
-      });
-      rafs.forEach(function (id) {
-        cancelAnimationFrame(id);
-      });
-      timers = [];
-      rafs = [];
-      if (stageEl) stageEl.innerHTML = "";
-    }
-
-    function beginRun() {
-      clearStage();
-      cancelled = false;
-      return activeRunId;
-    }
-
-    function wait(ms, runId, fn) {
-      var id = window.setTimeout(function () {
-        if (cancelled || runId !== activeRunId) return;
-        fn();
-      }, ms);
-      timers.push(id);
-      return id;
-    }
-
-    function tween(duration, runId, onUpdate, onDone, easeFn) {
-      var start = performance.now();
-      var ease = easeFn || easeInOutCubic;
-
-      function frame(now) {
-        if (cancelled || runId !== activeRunId) return;
-        var raw = duration <= 0 ? 1 : Math.min(1, (now - start) / duration);
-        onUpdate(ease(raw), raw);
-        if (raw < 1) {
-          var rid = requestAnimationFrame(frame);
-          rafs.push(rid);
-        } else if (onDone) {
-          onDone();
-        }
+  servicePanels.forEach((panel, idx) => {
+    panel.addEventListener("click", () => activateService(idx));
+    panel.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === "ArrowDown") {
+        e.preventDefault();
+        const next = (idx + 1) % servicePanels.length;
+        activateService(next);
+        servicePanels[next].focus();
+      } else if (e.key === "ArrowLeft" || e.key === "ArrowUp") {
+        e.preventDefault();
+        const prev = (idx - 1 + servicePanels.length) % servicePanels.length;
+        activateService(prev);
+        servicePanels[prev].focus();
       }
-      var firstId = requestAnimationFrame(frame);
-      rafs.push(firstId);
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     6. INTERACTIVE HONOURS & RECOGNITION CAROUSEL
+     -------------------------------------------------------------------------- */
+  const honoursTrack = document.getElementById("honoursTrack");
+  const honoursDots = document.getElementById("honoursDots");
+  const honourPrev = document.getElementById("honourPrev");
+  const honourNext = document.getElementById("honourNext");
+
+  if (honoursTrack && honoursDots) {
+    const slides = Array.from(honoursTrack.children);
+    let currentSlide = 0;
+
+    function getVisibleCount() {
+      return window.innerWidth <= 860 ? 1 : 2;
     }
 
-    function getRelativeRect(el) {
-      if (!stageEl || !el) return null;
-      var s = stageEl.getBoundingClientRect();
-      var r = el.getBoundingClientRect();
+    function getMaxIndex() {
+      return Math.max(0, slides.length - getVisibleCount());
+    }
+
+    function buildDots() {
+      const totalPositions = getMaxIndex() + 1;
+      honoursDots.innerHTML = "";
+      for (let i = 0; i < totalPositions; i++) {
+        const dot = document.createElement("button");
+        dot.type = "button";
+        dot.className = "pf-dot-btn" + (i === currentSlide ? " is-active" : "");
+        dot.setAttribute("role", "tab");
+        dot.setAttribute("aria-label", `Show honours slide ${i + 1}`);
+        dot.setAttribute("aria-selected", String(i === currentSlide));
+        dot.addEventListener("click", () => goToSlide(i));
+        honoursDots.appendChild(dot);
+      }
+    }
+
+    function goToSlide(index) {
+      const maxIdx = getMaxIndex();
+      currentSlide = Math.max(0, Math.min(index, maxIdx));
+      const slideWidth = slides[0]?.getBoundingClientRect().width || 0;
+      const gap = 20;
+      honoursTrack.style.transform = `translate3d(-${
+        currentSlide * (slideWidth + gap)
+      }px, 0, 0)`;
+
+      Array.from(honoursDots.children).forEach((dot, i) => {
+        const active = i === currentSlide;
+        dot.classList.toggle("is-active", active);
+        dot.setAttribute("aria-selected", String(active));
+      });
+    }
+
+    if (honourPrev) {
+      honourPrev.addEventListener("click", () => {
+        const maxIdx = getMaxIndex();
+        goToSlide(currentSlide <= 0 ? maxIdx : currentSlide - 1);
+      });
+    }
+
+    if (honourNext) {
+      honourNext.addEventListener("click", () => {
+        const maxIdx = getMaxIndex();
+        goToSlide(currentSlide >= maxIdx ? 0 : currentSlide + 1);
+      });
+    }
+
+    window.addEventListener("resize", () => {
+      buildDots();
+      goToSlide(Math.min(currentSlide, getMaxIndex()));
+    });
+
+    buildDots();
+    goToSlide(0);
+  }
+
+  /* --------------------------------------------------------------------------
+     7. INTERACTIVE FAQ ACCORDION
+     -------------------------------------------------------------------------- */
+  const faqItems = Array.from(document.querySelectorAll(".pf-faq-item"));
+  faqItems.forEach((item) => {
+    const trigger = item.querySelector(".pf-faq-trigger");
+    if (!trigger) return;
+    trigger.addEventListener("click", () => {
+      const willOpen = !item.classList.contains("is-open");
+      faqItems.forEach((other) => {
+        other.classList.remove("is-open");
+        other.querySelector(".pf-faq-trigger")?.setAttribute("aria-expanded", "false");
+      });
+      if (willOpen) {
+        item.classList.add("is-open");
+        trigger.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     8. CREDENTIALS CATEGORY FILTER
+     -------------------------------------------------------------------------- */
+  const filterBtns = Array.from(document.querySelectorAll("[data-cert-filter]"));
+  const certCards = Array.from(document.querySelectorAll("[data-cert-cat]"));
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.certFilter || "all";
+      filterBtns.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle("is-active", active);
+        b.setAttribute("aria-selected", String(active));
+      });
+
+      certCards.forEach((card) => {
+        const match = filter === "all" || card.dataset.certCat === filter;
+        card.hidden = !match;
+        if (match) card.classList.add("is-visible");
+      });
+    });
+  });
+
+  /* --------------------------------------------------------------------------
+     9. PROJECT ARCHITECTURE LIGHTBOX MODAL
+     -------------------------------------------------------------------------- */
+  const modal = document.getElementById("projectModal");
+  const modalCloseBtn = document.getElementById("modalCloseBtn");
+  const modalImg = document.getElementById("modalImg");
+  const modalMeta = document.getElementById("modalMeta");
+  const modalTitle = document.getElementById("modalTitle");
+  const modalDesc = document.getElementById("modalDesc");
+  const modalHighlights = document.getElementById("modalHighlights");
+  const modalStack = document.getElementById("modalStack");
+  const modalLinks = document.getElementById("modalLinks");
+  let lastFocusedEl = null;
+
+  function openProjectModal(projectId) {
+    const data = PROJECTS[projectId];
+    if (!data || !modal) return;
+
+    lastFocusedEl = document.activeElement;
+    modalImg.src = data.img;
+    modalImg.alt = data.alt;
+    modalMeta.textContent = data.meta;
+    modalTitle.textContent = data.title;
+    modalDesc.textContent = data.desc;
+    modalStack.textContent = data.stack;
+
+    modalHighlights.innerHTML = "";
+    data.highlights.forEach((point) => {
+      const li = document.createElement("li");
+      li.textContent = point;
+      modalHighlights.appendChild(li);
+    });
+
+    modalLinks.innerHTML = "";
+    data.links.forEach((link) => {
+      const a = document.createElement("a");
+      a.href = link.href;
+      a.target = "_blank";
+      a.rel = "noopener noreferrer";
+      a.textContent = link.label;
+      a.className = link.primary ? "pf-submit-btn" : "pf-ghost-btn";
+      if (link.primary) {
+        a.style.padding = "0 26px";
+        a.style.display = "inline-flex";
+        a.style.alignItems = "center";
+        a.style.height = "46px";
+      }
+      modalLinks.appendChild(a);
+    });
+
+    modal.hidden = false;
+    document.body.style.overflow = "hidden";
+    modalCloseBtn?.focus();
+  }
+
+  function closeProjectModal() {
+    if (!modal || modal.hidden) return;
+    modal.hidden = true;
+    document.body.style.overflow = "";
+    if (lastFocusedEl && typeof lastFocusedEl.focus === "function") {
+      lastFocusedEl.focus();
+    }
+  }
+
+  document.querySelectorAll("[data-open-project]").forEach((trigger) => {
+    trigger.addEventListener("click", () => {
+      openProjectModal(trigger.dataset.openProject);
+    });
+  });
+
+  modalCloseBtn?.addEventListener("click", closeProjectModal);
+  modal?.addEventListener("click", (e) => {
+    if (e.target === modal) closeProjectModal();
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape") {
+      closeProjectModal();
+      closeMobileDrawer();
+    }
+  });
+
+  /* --------------------------------------------------------------------------
+     10. CONTACT FORM VALIDATION & MAILTO HANDOFF
+     -------------------------------------------------------------------------- */
+  const contactForm = document.getElementById("contactForm");
+  const formStatus = document.getElementById("formStatus");
+
+  if (contactForm && formStatus) {
+    contactForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const firstName = document.getElementById("firstName")?.value.trim() || "";
+      const lastName = document.getElementById("lastName")?.value.trim() || "";
+      const email = document.getElementById("senderEmail")?.value.trim() || "";
+      const note = document.getElementById("projectNote")?.value.trim() || "";
+
+      formStatus.classList.remove("is-error");
+
+      if (!firstName || !email || !note) {
+        formStatus.textContent =
+          "Please fill in your name, email address, and message.";
+        formStatus.classList.add("is-error");
+        return;
+      }
+
+      const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+      if (!emailPattern.test(email)) {
+        formStatus.textContent = "Please enter a valid email address.";
+        formStatus.classList.add("is-error");
+        return;
+      }
+
+      const fullName = [firstName, lastName].filter(Boolean).join(" ");
+      const subject = encodeURIComponent(`Portfolio Inquiry from ${fullName}`);
+      const body = encodeURIComponent(
+        `Hi Hayakreev,\n\n${note}\n\nBest regards,\n${fullName}\n${email}`
+      );
+
+      formStatus.textContent = `Message prepared for ${fullName}. Opening your email client to send to hayakreevr.2007@gmail.com.`;
+      contactForm.reset();
+
+      const mailtoLink = document.createElement("a");
+      mailtoLink.href = `mailto:hayakreevr.2007@gmail.com?subject=${subject}&body=${body}`;
+      mailtoLink.click();
+    });
+  }
+
+  /* --------------------------------------------------------------------------
+     11. SMOOTH FINE-POINTER CUSTOM CURSOR
+     -------------------------------------------------------------------------- */
+  const cursorOuter = document.getElementById("cursorOuter");
+  const cursorDot = document.getElementById("cursorDot");
+  const isFinePointer = window.matchMedia(
+    "(hover: hover) and (pointer: fine)"
+  ).matches;
+
+  if (!prefersReducedMotion && isFinePointer && cursorOuter && cursorDot) {
+    let mouseX = -120;
+    let mouseY = -120;
+    let outerX = -120;
+    let outerY = -120;
+    let cursorVisible = false;
+
+    const interactiveSelector =
+      "a, button, input, textarea, [role='tab'], .pf-project-media, .pf-cert-card, .pf-service-panel";
+
+    document.addEventListener(
+      "mousemove",
+      (e) => {
+        mouseX = e.clientX;
+        mouseY = e.clientY;
+        if (!cursorVisible) {
+          outerX = mouseX;
+          outerY = mouseY;
+          cursorVisible = true;
+          cursorOuter.classList.remove("is-hidden");
+          cursorDot.classList.remove("is-hidden");
+        }
+        cursorDot.style.transform = `translate3d(${mouseX}px, ${mouseY}px, 0)`;
+
+        const hovering = Boolean(e.target?.closest?.(interactiveSelector));
+        cursorOuter.classList.toggle("is-hover", hovering);
+        cursorDot.classList.toggle("is-hover", hovering);
+      },
+      { passive: true }
+    );
+
+    document.addEventListener("mousedown", () => {
+      cursorOuter.classList.add("is-down");
+    });
+
+    document.addEventListener("mouseup", () => {
+      cursorOuter.classList.remove("is-down");
+    });
+
+    document.addEventListener("mouseleave", () => {
+      cursorVisible = false;
+      cursorOuter.classList.add("is-hidden");
+      cursorDot.classList.add("is-hidden");
+    });
+
+    function animateOuterCursor() {
+      outerX += (mouseX - outerX) * 0.16;
+      outerY += (mouseY - outerY) * 0.16;
+      cursorOuter.style.transform = `translate3d(${outerX}px, ${outerY}px, 0)`;
+      requestAnimationFrame(animateOuterCursor);
+    }
+    requestAnimationFrame(animateOuterCursor);
+  }
+
+  /* --------------------------------------------------------------------------
+     12. COLLABORATIVE MULTI-POINTER CHOREOGRAPHY ENGINE (FROM PREVIOUS BUILD)
+     -------------------------------------------------------------------------- */
+  if (!prefersReducedMotion) {
+    const POINTER_PROFILES = {
+      hayakreev: { label: "Hayakreev", color: "#3458ff" },
+      ai: { label: "TRACE · AI", color: "#03236d" },
+      ux: { label: "UI / UX", color: "#101010" },
+      reviewer: { label: "Reviewer", color: "#5269e6" }
+    };
+
+    function createPointerNode(profileKey) {
+      const profile = POINTER_PROFILES[profileKey] || POINTER_PROFILES.hayakreev;
+      const el = document.createElement("div");
+      el.className = "collab-pointer";
+      el.style.setProperty("--pointer-color", profile.color);
+      el.innerHTML = `
+        <svg class="collab-pointer-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M4.5 3.5L19.5 10.6L12.4 13.1L9.8 20.2L4.5 3.5Z" fill="${profile.color}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+        </svg>
+        <span class="collab-pointer-tag">${profile.label}</span>
+      `;
+      return { el, color: profile.color };
+    }
+
+    function getRelativePoint(stage, selector, rx = 0.5, ry = 0.5) {
+      const stageRect = stage.getBoundingClientRect();
+      const target =
+        typeof selector === "string"
+          ? stage.parentElement?.querySelector(selector)
+          : selector;
+      if (!target || stageRect.width === 0) {
+        return {
+          x: stageRect.width * rx,
+          y: stageRect.height * ry,
+          rect: null
+        };
+      }
+      const r = target.getBoundingClientRect();
       return {
-        left: r.left - s.left,
-        top: r.top - s.top,
-        width: r.width,
-        height: r.height,
-        right: r.right - s.left,
-        bottom: r.bottom - s.top,
+        x: r.left - stageRect.left + r.width * rx,
+        y: r.top - stageRect.top + r.height * ry,
+        rect: {
+          left: r.left - stageRect.left,
+          top: r.top - stageRect.top,
+          width: r.width,
+          height: r.height
+        }
       };
     }
 
-    function spawnCursor(label, color, fg) {
-      var el = document.createElement("div");
-      el.className = "collab-cursor";
-      el.style.setProperty("--ptr-color", color);
-      el.style.setProperty("--ptr-fg", fg || "#ffffff");
-      el.style.color = color;
-      el.innerHTML =
-        CURSOR_SVG + '<span class="collab-cursor-tag">' + label + "</span>";
-      stageEl.appendChild(el);
-      return el;
+    function spawnRipple(stage, x, y, color) {
+      const ripple = document.createElement("div");
+      ripple.className = "collab-ripple";
+      ripple.style.setProperty("--pointer-color", color);
+      ripple.style.left = `${x}px`;
+      ripple.style.top = `${y}px`;
+      stage.appendChild(ripple);
+      window.setTimeout(() => ripple.remove(), 700);
     }
 
-    function moveCursor(cursorEl, x, y, scale) {
-      var sc = typeof scale === "number" ? scale : 1;
-      cursorEl.style.transform =
-        "translate3d(" +
-        x.toFixed(1) +
-        "px," +
-        y.toFixed(1) +
-        "px,0) scale(" +
-        sc +
-        ")";
+    function flashSelectionBox(stage, rect, color, duration = 1100) {
+      if (!rect) return;
+      const box = document.createElement("div");
+      box.className = "collab-selection-box";
+      box.style.setProperty("--pointer-color", color);
+      box.style.left = `${rect.left - 4}px`;
+      box.style.top = `${rect.top - 4}px`;
+      box.style.width = `${rect.width + 8}px`;
+      box.style.height = `${rect.height + 8}px`;
+      stage.appendChild(box);
+      requestAnimationFrame(() => box.classList.add("is-visible"));
+      window.setTimeout(() => {
+        box.classList.remove("is-visible");
+        window.setTimeout(() => box.remove(), 320);
+      }, duration);
     }
 
-    /* 1) Inline labeled I-beam typing caret directly inside real text elements */
-    function typeWithCaret(el, lines, opts, runId, onDone) {
-      if (!el) {
-        if (onDone) onDone();
-        return;
+    function animatePointerPath(stage, profileKey, steps, startDelay = 0) {
+      const { el, color } = createPointerNode(profileKey);
+      stage.appendChild(el);
+
+      let cancelled = false;
+      const timers = [];
+
+      function schedule(fn, ms) {
+        const id = window.setTimeout(() => {
+          if (!cancelled && stage.isConnected) fn();
+        }, ms);
+        timers.push(id);
       }
-      var color = (opts && opts.color) || "#f97316";
-      var fg = (opts && opts.fg) || "#ffffff";
-      var label = (opts && opts.label) || "Copy";
-      var charMs = (opts && opts.charMs) || 34;
-      var holdMs = (opts && opts.holdMs) || 460;
 
-      var fullText = Array.isArray(lines) ? lines.join("\n") : String(lines);
-      el.innerHTML = "";
-
-      var textFrag = document.createElement("span");
-      var caret = document.createElement("span");
-      caret.className = "collab-inline-caret";
-      caret.setAttribute("aria-hidden", "true");
-      caret.style.setProperty("--ptr-color", color);
-      caret.style.setProperty("--ptr-fg", fg);
-      caret.innerHTML =
-        '<span class="collab-caret-bar"></span>' +
-        '<span class="collab-caret-tag">' +
-        label +
-        "</span>";
-
-      el.appendChild(textFrag);
-      el.appendChild(caret);
-
-      var idx = 0;
-
-      function renderTyped(count) {
-        var slice = fullText.slice(0, count);
-        textFrag.innerHTML = "";
-        var parts = slice.split("\n");
-        parts.forEach(function (part, i) {
-          textFrag.appendChild(document.createTextNode(part));
-          if (i < parts.length - 1) {
-            textFrag.appendChild(document.createElement("br"));
+      function moveTo(fromX, fromY, toX, toY, duration, onArrive) {
+        const start = performance.now();
+        function frame(now) {
+          if (cancelled || !stage.isConnected) return;
+          const t = Math.min((now - start) / duration, 1);
+          const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+          const arcY = Math.sin(t * Math.PI) * -14;
+          const cx = fromX + (toX - fromX) * ease;
+          const cy = fromY + (toY - fromY) * ease + arcY;
+          el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else if (onArrive) {
+            onArrive();
           }
-        });
-      }
-
-      function nextChar() {
-        if (cancelled || runId !== activeRunId) {
-          /* Restore full text cleanly if cancelled mid-type */
-          renderTyped(fullText.length);
-          if (caret.parentNode) caret.parentNode.removeChild(caret);
-          return;
         }
-        idx += 1;
-        renderTyped(idx);
-        if (idx < fullText.length) {
-          var ch = fullText.charAt(idx - 1);
-          var jitter = ch === "\n" ? charMs * 3 : ch === " " ? charMs * 0.7 : charMs;
-          wait(jitter, runId, nextChar);
-        } else {
-          wait(holdMs, runId, function () {
-            caret.style.opacity = "0";
-            wait(260, runId, function () {
-              if (caret.parentNode) caret.parentNode.removeChild(caret);
-              if (onDone) onDone();
-            });
-          });
-        }
+        requestAnimationFrame(frame);
       }
 
-      nextChar();
-    }
-
-    /* 2) Figma drag-selection bounding box with 4 corner handles + live W x H readout */
-    function dragBoxElement(targetEl, opts, runId, onDone) {
-      if (!stageEl || !targetEl) {
-        if (onDone) onDone();
-        return;
-      }
-      var rect = getRelativeRect(targetEl);
-      if (!rect || rect.width < 10 || rect.height < 10) {
-        if (onDone) onDone();
-        return;
-      }
-
-      var color = (opts && opts.color) || "#10b981";
-      var fg = (opts && opts.fg) || "#07140f";
-      var tint = (opts && opts.tint) || "rgba(16, 185, 129, 0.14)";
-      var label = (opts && opts.label) || "Button";
-      var pad = typeof (opts && opts.pad) === "number" ? opts.pad : 6;
-      var radius = (opts && opts.radius) || "14px";
-      var revealTarget = Boolean(opts && opts.revealTarget);
-      var dragMs = (opts && opts.dragMs) || 640;
-
-      var x0 = rect.left - pad;
-      var y0 = rect.top - pad;
-      var fullW = rect.width + pad * 2;
-      var fullH = rect.height + pad * 2;
-
-      var box = document.createElement("div");
-      box.className = "collab-sel-box";
-      box.style.setProperty("--ptr-color", color);
-      box.style.setProperty("--ptr-fg", fg);
-      box.style.setProperty("--ptr-tint", tint);
-      box.style.borderRadius = radius;
-      box.style.transform =
-        "translate3d(" + x0.toFixed(1) + "px," + y0.toFixed(1) + "px,0)";
-      box.style.width = "8px";
-      box.style.height = "8px";
-      box.innerHTML =
-        '<span class="collab-handle collab-handle--tl"></span>' +
-        '<span class="collab-handle collab-handle--tr"></span>' +
-        '<span class="collab-handle collab-handle--bl"></span>' +
-        '<span class="collab-handle collab-handle--br"></span>' +
-        '<span class="collab-dim-chip">0 × 0</span>';
-      stageEl.appendChild(box);
-
-      var dimChip = box.querySelector(".collab-dim-chip");
-      var cursor = spawnCursor(label, color, fg);
-
-      if (revealTarget) {
-        targetEl.style.opacity = "0";
-        targetEl.style.transform = "scale(0.95)";
-      }
-
-      var entryX = x0 - 34;
-      var entryY = y0 - 26;
-      moveCursor(cursor, entryX, entryY, 1);
-
-      tween(
-        260,
-        runId,
-        function (e) {
-          cursor.style.opacity = String(Math.min(1, e * 1.6));
-          moveCursor(
-            cursor,
-            entryX + (x0 - entryX) * e,
-            entryY + (y0 - entryY) * e,
-            1
-          );
-        },
-        function () {
-          box.style.opacity = "1";
-          tween(
-            dragMs,
-            runId,
-            function (e) {
-              var w = Math.max(12, fullW * e);
-              var h = Math.max(12, fullH * e);
-              box.style.width = w.toFixed(1) + "px";
-              box.style.height = h.toFixed(1) + "px";
-              dimChip.textContent =
-                Math.round(w) + " × " + Math.round(h);
-              moveCursor(cursor, x0 + w, y0 + h, 1);
-
-              if (revealTarget) {
-                targetEl.style.opacity = String(Math.min(1, e * 1.15));
-                targetEl.style.transform =
-                  "scale(" + (0.95 + 0.05 * e).toFixed(4) + ")";
-              }
-            },
-            function () {
-              if (revealTarget) {
-                targetEl.style.opacity = "1";
-                targetEl.style.transform = "";
-              }
-              wait(360, runId, function () {
-                tween(
-                  300,
-                  runId,
-                  function (e) {
-                    var fade = 1 - e;
-                    box.style.opacity = String(fade);
-                    cursor.style.opacity = String(fade);
-                    moveCursor(
-                      cursor,
-                      x0 + fullW + 18 * e,
-                      y0 + fullH + 10 * e,
-                      1
-                    );
-                  },
-                  function () {
-                    if (box.parentNode) box.parentNode.removeChild(box);
-                    if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
-                    if (onDone) onDone();
-                  },
-                  easeOutCubic
-                );
-              });
-            },
-            easeInOutCubic
-          );
-        },
-        easeOutCubic
-      );
-    }
-
-    /* 3) Collaborative arrow cursor visiting & pinging a sequence of content items */
-    function clickVisitList(elements, opts, runId, onDone) {
-      var list = Array.prototype.slice.call(elements || []).filter(Boolean);
-      if (!stageEl || !list.length) {
-        if (onDone) onDone();
-        return;
-      }
-
-      var color = (opts && opts.color) || "#0099ff";
-      var fg = (opts && opts.fg) || "#ffffff";
-      var label = (opts && opts.label) || "Layout";
-      var stepMs = (opts && opts.stepMs) || 260;
-      var pauseMs = (opts && opts.pauseMs) || 120;
-      var onVisit = opts && opts.onVisit;
-
-      var cursor = spawnCursor(label, color, fg);
-      var firstRect = getRelativeRect(list[0]);
-      if (!firstRect) {
-        if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
-        if (onDone) onDone();
-        return;
-      }
-
-      var currX = firstRect.left + Math.min(firstRect.width * 0.45, 70) - 36;
-      var currY = firstRect.top - 28;
-      moveCursor(cursor, currX, currY, 1);
-
-      var i = 0;
-
-      function visitNext() {
-        if (cancelled || runId !== activeRunId) return;
-        if (i >= list.length) {
-          tween(
-            260,
-            runId,
-            function (e) {
-              cursor.style.opacity = String(1 - e);
-              moveCursor(cursor, currX + 20 * e, currY + 14 * e, 1);
-            },
-            function () {
-              if (cursor.parentNode) cursor.parentNode.removeChild(cursor);
-              if (onDone) onDone();
-            },
-            easeOutCubic
-          );
-          return;
-        }
-
-        var item = list[i];
-        var rect = getRelativeRect(item);
-        if (!rect) {
-          i += 1;
-          visitNext();
-          return;
-        }
-
-        var targetX = rect.left + Math.min(rect.width * 0.52, rect.width - 14);
-        var targetY = rect.top + rect.height * 0.52;
-        var fromX = currX;
-        var fromY = currY;
-
-        tween(
-          stepMs,
-          runId,
-          function (e) {
-            cursor.style.opacity = "1";
-            currX = fromX + (targetX - fromX) * e;
-            currY = fromY + (targetY - fromY) * e;
-            moveCursor(cursor, currX, currY, 1);
-          },
-          function () {
-            /* Tactile tap + outline ping on real DOM content */
-            moveCursor(cursor, currX, currY, 0.86);
-            item.style.setProperty("--ping-color", color);
-            item.classList.add("collab-ping");
-            if (onVisit) onVisit(item, i);
-
-            wait(95, runId, function () {
-              moveCursor(cursor, currX, currY, 1);
-            });
-
-            wait(pauseMs + 160, runId, function () {
-              item.classList.remove("collab-ping");
-              i += 1;
-              visitNext();
-            });
-          },
-          easeInOutCubic
+      schedule(() => {
+        const first = getRelativePoint(
+          stage,
+          steps[0].selector,
+          steps[0].rx ?? 0.5,
+          steps[0].ry ?? 0.5
         );
-      }
+        const entryX = steps[0].entryX ?? Math.max(24, first.x - 140);
+        const entryY = steps[0].entryY ?? Math.max(24, first.y - 60);
 
-      visitNext();
-    }
+        el.style.transform = `translate3d(${entryX}px, ${entryY}px, 0)`;
+        el.classList.add("is-active");
 
-    /* 4) Hot-pink vertical Motion wipe guide unveiling the oversized wordmark */
-    function wipeRevealWordmark(wordmarkEl, opts, runId, onDone) {
-      if (!stageEl || !wordmarkEl) {
-        if (onDone) onDone();
-        return;
-      }
+        let curX = entryX;
+        let curY = entryY;
 
-      var rect = getRelativeRect(wordmarkEl);
-      if (!rect || rect.width < 20) {
-        if (onDone) onDone();
-        return;
-      }
-
-      var label = (opts && opts.label) || "Motion";
-      var duration = (opts && opts.duration) || 980;
-
-      var guide = document.createElement("div");
-      guide.className = "collab-wipe-guide";
-      guide.style.height = rect.height + 28 + "px";
-      guide.innerHTML =
-        '<span class="collab-wipe-tag">' + label + "</span>";
-      stageEl.appendChild(guide);
-
-      wordmarkEl.style.clipPath = "inset(0 100% 0 0)";
-      guide.style.opacity = "1";
-
-      tween(
-        duration,
-        runId,
-        function (e) {
-          var x = rect.left + rect.width * e;
-          var y = rect.top - 12;
-          guide.style.transform =
-            "translate3d(" + x.toFixed(1) + "px," + y.toFixed(1) + "px,0)";
-          var rightClip = ((1 - e) * 100).toFixed(2);
-          wordmarkEl.style.clipPath = "inset(0 " + rightClip + "% 0 0)";
-        },
-        function () {
-          wordmarkEl.style.clipPath = "inset(0 0% 0 0)";
-          wait(280, runId, function () {
-            tween(
-              280,
-              runId,
-              function (e) {
-                guide.style.opacity = String(1 - e);
-              },
-              function () {
-                if (guide.parentNode) guide.parentNode.removeChild(guide);
-                if (onDone) onDone();
-              },
-              easeOutCubic
-            );
+        function runStep(i) {
+          if (cancelled || i >= steps.length) {
+            schedule(() => {
+              el.classList.remove("is-active");
+              schedule(() => el.remove(), 420);
+            }, 650);
+            return;
+          }
+          const step = steps[i];
+          const pt = getRelativePoint(
+            stage,
+            step.selector,
+            step.rx ?? 0.5,
+            step.ry ?? 0.5
+          );
+          moveTo(curX, curY, pt.x, pt.y, step.duration || 850, () => {
+            curX = pt.x;
+            curY = pt.y;
+            if (step.click) {
+              spawnRipple(stage, pt.x, pt.y, color);
+            }
+            if (step.select && pt.rect) {
+              flashSelectionBox(stage, pt.rect, color, step.dwell || 950);
+            }
+            schedule(() => runStep(i + 1), step.dwell || 420);
           });
-        },
-        easeInOutCubic
-      );
+        }
+
+        runStep(0);
+      }, startDelay);
+
+      return () => {
+        cancelled = true;
+        timers.forEach((id) => window.clearTimeout(id));
+        el.remove();
+      };
     }
 
-    return {
-      beginRun: beginRun,
-      clearStage: clearStage,
-      wait: wait,
-      typeWithCaret: typeWithCaret,
-      dragBoxElement: dragBoxElement,
-      clickVisitList: clickVisitList,
-      wipeRevealWordmark: wipeRevealWordmark,
+    const STAGE_SCENES = {
+      heroCollabStage: [
+        {
+          profile: "hayakreev",
+          delay: 350,
+          steps: [
+            { selector: ".pf-hero-arch-frame", rx: 0.72, ry: 0.28, duration: 900, click: true, dwell: 500 },
+            { selector: ".pf-hero-name", rx: 0.48, ry: 0.5, duration: 850, select: true, dwell: 800 },
+            { selector: ".pf-hero-actions .pf-btn", rx: 0.55, ry: 0.5, duration: 820, click: true, dwell: 550 }
+          ]
+        },
+        {
+          profile: "ai",
+          delay: 850,
+          steps: [
+            { selector: ".pf-hero-counters", rx: 0.4, ry: 0.35, duration: 920, select: true, dwell: 750 },
+            { selector: ".pf-hero-quicklinks", rx: 0.35, ry: 0.5, duration: 860, click: true, dwell: 550 }
+          ]
+        }
+      ],
+      aboutCollabStage: [
+        {
+          profile: "ux",
+          delay: 250,
+          steps: [
+            { selector: ".pf-about-manifesto", rx: 0.35, ry: 0.5, duration: 880, select: true, dwell: 700 },
+            { selector: ".pf-stat-card", rx: 0.5, ry: 0.45, duration: 850, click: true, dwell: 500 }
+          ]
+        }
+      ],
+      projectsCollabStage: [
+        {
+          profile: "ai",
+          delay: 200,
+          steps: [
+            { selector: "[data-project-id='trace'] .pf-project-title", rx: 0.4, ry: 0.5, duration: 850, select: true, dwell: 700 },
+            { selector: "[data-project-id='trace'] .pf-btn", rx: 0.5, ry: 0.5, duration: 800, click: true, dwell: 550 }
+          ]
+        },
+        {
+          profile: "hayakreev",
+          delay: 680,
+          steps: [
+            { selector: "[data-project-id='echohive'] .pf-project-media", rx: 0.5, ry: 0.5, duration: 920, click: true, dwell: 600 },
+            { selector: "[data-project-id='echohive'] .pf-project-title", rx: 0.45, ry: 0.5, duration: 840, select: true, dwell: 700 }
+          ]
+        }
+      ],
+      capCollabStage: [
+        {
+          profile: "ux",
+          delay: 220,
+          steps: [
+            { selector: ".pf-service-panel.is-active", rx: 0.5, ry: 0.35, duration: 840, select: true, dwell: 750 },
+            { selector: ".pf-service-cta-card .pf-btn", rx: 0.5, ry: 0.5, duration: 860, click: true, dwell: 550 }
+          ]
+        }
+      ],
+      tracksCollabStage: [
+        {
+          profile: "reviewer",
+          delay: 240,
+          steps: [
+            { selector: ".pf-track-card--featured", rx: 0.42, ry: 0.25, duration: 860, select: true, dwell: 750 },
+            { selector: ".pf-track-card--featured .pf-btn", rx: 0.5, ry: 0.5, duration: 800, click: true, dwell: 500 }
+          ]
+        }
+      ],
+      honoursCollabStage: [
+        {
+          profile: "ai",
+          delay: 240,
+          steps: [
+            { selector: ".pf-honour-slide", rx: 0.45, ry: 0.35, duration: 860, select: true, dwell: 700 },
+            { selector: "#honourNext", rx: 0.5, ry: 0.5, duration: 780, click: true, dwell: 480 }
+          ]
+        }
+      ],
+      faqCollabStage: [
+        {
+          profile: "reviewer",
+          delay: 220,
+          steps: [
+            { selector: ".pf-faq-card .pf-btn", rx: 0.5, ry: 0.5, duration: 850, click: true, dwell: 520 },
+            { selector: ".pf-faq-item.is-open .pf-faq-trigger", rx: 0.55, ry: 0.5, duration: 860, select: true, dwell: 720 }
+          ]
+        }
+      ],
+      credsCollabStage: [
+        {
+          profile: "hayakreev",
+          delay: 220,
+          steps: [
+            { selector: ".pf-filter-bar", rx: 0.5, ry: 0.5, duration: 820, click: true, dwell: 480 },
+            { selector: ".pf-cert-card", rx: 0.5, ry: 0.42, duration: 860, select: true, dwell: 720 }
+          ]
+        }
+      ],
+      footerCollabStage: [
+        {
+          profile: "hayakreev",
+          delay: 200,
+          steps: [
+            { selector: ".pf-footer-headline", rx: 0.52, ry: 0.48, duration: 860, select: true, dwell: 800 },
+            { selector: ".pf-footer-direct .pf-btn", rx: 0.52, ry: 0.5, duration: 820, click: true, dwell: 620 }
+          ]
+        },
+        {
+          profile: "ux",
+          delay: 520,
+          steps: [
+            { selector: "#firstName", rx: 0.45, ry: 0.5, duration: 860, click: true, dwell: 480 },
+            { selector: "#contactSubmitBtn", rx: 0.5, ry: 0.5, duration: 840, click: true, select: true, dwell: 780 }
+          ]
+        },
+        {
+          profile: "ai",
+          delay: 900,
+          steps: [
+            { selector: ".pf-footer-nav", rx: 0.45, ry: 0.5, duration: 880, click: true, dwell: 620 }
+          ]
+        }
+      ]
     };
-  }
 
-  /* ================================================================
-     7. PER-SECTION CONTENT-WIDE POINTER CHOREOGRAPHIES
-     ================================================================ */
-  function observeOnce(el, callback, threshold) {
-    if (!el) return;
-    if (!("IntersectionObserver" in window)) {
-      callback();
-      return;
-    }
-    var fired = false;
-    var io = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (entry.isIntersecting && !fired) {
-            fired = true;
-            io.unobserve(el);
-            callback();
-          }
-        });
-      },
-      { threshold: typeof threshold === "number" ? threshold : 0.22 }
-    );
-    io.observe(el);
-  }
+    const activeCleanups = new Map();
+    const playedStages = new Set();
 
-  /* 01. HERO CAPSULE */
-  var heroCtrl = createStageController(
-    document.getElementById("heroCollabStage")
-  );
-  function playHeroShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = heroCtrl.beginRun();
+    function playStage(stageId, force = false) {
+      if (!force && playedStages.has(stageId)) return;
+      const stage = document.getElementById(stageId);
+      const scene = STAGE_SCENES[stageId];
+      if (!stage || !scene) return;
 
-    var headline = document.getElementById("heroHeadline");
-    var bio = document.getElementById("heroBio");
-    var rightBox = document.getElementById("heroRightBox");
-    var primaryCta = document.getElementById("heroPrimaryCta");
-    var glassLinks = document.querySelectorAll("#heroActions .m-btn--glass");
-
-    /* Orange Copy caret types HAYAKREEV RAJA */
-    heroCtrl.typeWithCaret(
-      headline,
-      ["HAYAKREEV", "RAJA"],
-      { label: "Copy", color: "#f97316", fg: "#ffffff", charMs: 44, holdMs: 420 },
-      runId
-    );
-
-    /* Blue Bio caret types the intro statement inside the frosted right card */
-    heroCtrl.wait(320, runId, function () {
-      heroCtrl.typeWithCaret(
-        bio,
-        "At the intersection of machine learning and clean product craft, I build traceable compliance engines, organizational memory graphs, and deployed AI systems that reason with proof.",
-        { label: "Bio", color: "#0099ff", fg: "#ffffff", charMs: 12, holdMs: 360 },
-        runId
-      );
-    });
-
-    /* Violet Card drag box frames the glass bio card */
-    heroCtrl.wait(260, runId, function () {
-      heroCtrl.dragBoxElement(
-        rightBox,
-        {
-          label: "Profile Card",
-          color: "#8b5cf6",
-          fg: "#ffffff",
-          tint: "rgba(139, 92, 246, 0.12)",
-          radius: "34px",
-          pad: 5,
-          dragMs: 620,
-          revealTarget: false,
-        },
-        runId
-      );
-    });
-
-    /* Emerald Button drag box frames Explore More CTA, then Gold Links taps EchoHive & TRACE */
-    heroCtrl.wait(1150, runId, function () {
-      heroCtrl.dragBoxElement(
-        primaryCta,
-        {
-          label: "Button",
-          color: "#10b981",
-          fg: "#07140f",
-          tint: "rgba(16, 185, 129, 0.14)",
-          radius: "999px",
-          pad: 5,
-          dragMs: 540,
-          revealTarget: false,
-        },
-        runId,
-        function () {
-          heroCtrl.clickVisitList(
-            glassLinks,
-            {
-              label: "Live Apps",
-              color: "#eab308",
-              fg: "#111111",
-              stepMs: 260,
-              pauseMs: 140,
-            },
-            runId
-          );
-        }
-      );
-    });
-  }
-
-  /* 02. PROJECTS 2x2 FULL-BLEED CARDS */
-  var projectsCtrl = createStageController(
-    document.getElementById("projectsCollabStage")
-  );
-  function playProjectsShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = projectsCtrl.beginRun();
-
-    var firstGlass = document.querySelector("#projects .m-proj-glass");
-    var titles = document.querySelectorAll("#projects .m-proj-title");
-    var liveLinks = document.querySelectorAll("#projects .m-proj-btn");
-
-    /* Blue Case Study drag-selects the first frosted content block */
-    projectsCtrl.dragBoxElement(
-      firstGlass,
-      {
-        label: "Case Study",
-        color: "#0099ff",
-        fg: "#ffffff",
-        tint: "rgba(0, 153, 255, 0.12)",
-        radius: "36px",
-        pad: 6,
-        dragMs: 620,
-        revealTarget: false,
-      },
-      runId
-    );
-
-    /* Violet Work cursor taps across all 4 project titles */
-    projectsCtrl.wait(280, runId, function () {
-      projectsCtrl.clickVisitList(
-        titles,
-        {
-          label: "Projects",
-          color: "#8b5cf6",
-          fg: "#ffffff",
-          stepMs: 280,
-          pauseMs: 120,
-        },
-        runId
-      );
-    });
-
-    /* Gold Deploy cursor checks the Live App / GitHub buttons */
-    projectsCtrl.wait(650, runId, function () {
-      projectsCtrl.clickVisitList(
-        liveLinks,
-        {
-          label: "Links",
-          color: "#eab308",
-          fg: "#111111",
-          stepMs: 240,
-          pauseMs: 90,
-        },
-        runId
-      );
-    });
-  }
-
-  /* 03. ABOUT 156px CAPSULE + 46px FROSTED GLASS PANEL */
-  var aboutCtrl = createStageController(
-    document.getElementById("aboutCollabStage")
-  );
-  function playAboutShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = aboutCtrl.beginRun();
-
-    var aboutHd = document.getElementById("about-hd");
-    var glassCard = document.getElementById("aboutGlassCard");
-    var specRows = document.querySelectorAll("#aboutSpecs .m-spec-row");
-
-    aboutCtrl.typeWithCaret(
-      aboutHd,
-      "CRAFTING AI THAT REASONS WITH PROOF.",
-      {
-        label: "Editorial",
-        color: "#f97316",
-        fg: "#ffffff",
-        charMs: 26,
-        holdMs: 360,
-      },
-      runId
-    );
-
-    aboutCtrl.wait(240, runId, function () {
-      aboutCtrl.dragBoxElement(
-        glassCard,
-        {
-          label: "Glass Panel",
-          color: "#10b981",
-          fg: "#07140f",
-          tint: "rgba(16, 185, 129, 0.08)",
-          radius: "46px",
-          pad: 6,
-          dragMs: 680,
-          revealTarget: false,
-        },
-        runId
-      );
-    });
-
-    aboutCtrl.wait(420, runId, function () {
-      aboutCtrl.clickVisitList(
-        specRows,
-        {
-          label: "Identity",
-          color: "#8b5cf6",
-          fg: "#ffffff",
-          stepMs: 220,
-          pauseMs: 90,
-        },
-        runId
-      );
-    });
-  }
-
-  /* 04. INSTITUTIONS CAPSULE */
-  var instCtrl = createStageController(
-    document.getElementById("instCollabStage")
-  );
-  function playInstitutionsShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = instCtrl.beginRun();
-    var tiles = document.querySelectorAll("#instLogos .m-logo-tile");
-
-    instCtrl.clickVisitList(
-      tiles,
-      {
-        label: "Verified",
-        color: "#0099ff",
-        fg: "#ffffff",
-        stepMs: 220,
-        pauseMs: 85,
-      },
-      runId
-    );
-  }
-
-  /* 05. TWIN CAPSULES: CAPABILITIES + METRICS */
-  var capCtrl = createStageController(
-    document.getElementById("capCollabStage")
-  );
-  function playCapabilitiesShowcase() {
-    animateMetrics();
-    if (prefersReducedMotion) return;
-    var runId = capCtrl.beginRun();
-
-    var tabBtns = document.querySelectorAll("#capTabs .m-cap-btn");
-    var metricItems = document.querySelectorAll("#metricsBand .m-metric-item");
-
-    capCtrl.clickVisitList(
-      tabBtns,
-      {
-        label: "Architect",
-        color: "#eab308",
-        fg: "#111111",
-        stepMs: 260,
-        pauseMs: 110,
-      },
-      runId
-    );
-
-    capCtrl.wait(220, runId, function () {
-      capCtrl.clickVisitList(
-        metricItems,
-        {
-          label: "Metrics",
-          color: "#10b981",
-          fg: "#07140f",
-          stepMs: 270,
-          pauseMs: 110,
-        },
-        runId
-      );
-    });
-  }
-
-  /* 06. CREDENTIALS & HONOURS CAPSULE */
-  var credsCtrl = createStageController(
-    document.getElementById("credsCollabStage")
-  );
-  function playCredentialsShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = credsCtrl.beginRun();
-
-    var credsHd = document.getElementById("creds-hd");
-    var certCards = document.querySelectorAll("#certsGrid .m-jcard");
-    var honourRows = document.querySelectorAll("#honoursList .m-honour-row");
-
-    credsCtrl.typeWithCaret(
-      credsHd,
-      "CREDENTIALS",
-      {
-        label: "Copy",
-        color: "#f97316",
-        fg: "#ffffff",
-        charMs: 42,
-        holdMs: 360,
-      },
-      runId
-    );
-
-    credsCtrl.wait(240, runId, function () {
-      credsCtrl.clickVisitList(
-        certCards,
-        {
-          label: "Verify",
-          color: "#0099ff",
-          fg: "#ffffff",
-          stepMs: 220,
-          pauseMs: 85,
-        },
-        runId
-      );
-    });
-
-    credsCtrl.wait(620, runId, function () {
-      credsCtrl.clickVisitList(
-        honourRows,
-        {
-          label: "Honours",
-          color: "#ec4899",
-          fg: "#ffffff",
-          stepMs: 260,
-          pauseMs: 110,
-        },
-        runId
-      );
-    });
-  }
-
-  /* 07. CONTACT CAPSULE + FROSTED FORM */
-  var contactCtrl = createStageController(
-    document.getElementById("contactCollabStage")
-  );
-  function playContactShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = contactCtrl.beginRun();
-
-    var contactHd = document.getElementById("contact-hd");
-    var channels = document.querySelectorAll("#contactChannels a");
-    var submitBtn = document.getElementById("contactSubmitBtn");
-
-    contactCtrl.typeWithCaret(
-      contactHd,
-      "Have an AI project, internship, or research collaboration in mind? Let's bring your vision to life.",
-      {
-        label: "Copy",
-        color: "#f97316",
-        fg: "#ffffff",
-        charMs: 16,
-        holdMs: 320,
-      },
-      runId
-    );
-
-    contactCtrl.wait(280, runId, function () {
-      contactCtrl.clickVisitList(
-        channels,
-        {
-          label: "Connect",
-          color: "#0099ff",
-          fg: "#ffffff",
-          stepMs: 260,
-          pauseMs: 110,
-        },
-        runId
-      );
-    });
-
-    contactCtrl.wait(560, runId, function () {
-      contactCtrl.dragBoxElement(
-        submitBtn,
-        {
-          label: "Form",
-          color: "#10b981",
-          fg: "#07140f",
-          tint: "rgba(16, 185, 129, 0.16)",
-          radius: "12px",
-          pad: 5,
-          dragMs: 560,
-          revealTarget: false,
-        },
-        runId
-      );
-    });
-  }
-
-  /* 08. FOOTER MULTI-AGENT SHOWCASE (Conduit Video Signature Sequence) */
-  var footerCtrl = createStageController(
-    document.getElementById("footerCollabStage")
-  );
-  function playFooterShowcase() {
-    if (prefersReducedMotion) return;
-    var runId = footerCtrl.beginRun();
-
-    var headline = document.getElementById("footerHeadline");
-    var sub = document.getElementById("footerSub");
-    var cta = document.getElementById("footerCta");
-    var wordmark = document.getElementById("footerWordmark");
-
-    var colSitemap = document.querySelectorAll(
-      '[data-collab-col="sitemap"] li'
-    );
-    var colProjects = document.querySelectorAll(
-      '[data-collab-col="projects"] li'
-    );
-    var colSocial = document.querySelectorAll('[data-collab-col="social"] li');
-
-    /* Orange Copy types headline then subtitle */
-    footerCtrl.typeWithCaret(
-      headline,
-      ["Let's build", "intelligent systems."],
-      {
-        label: "Copy",
-        color: "#f97316",
-        fg: "#ffffff",
-        charMs: 32,
-        holdMs: 220,
-      },
-      runId,
-      function () {
-        footerCtrl.typeWithCaret(
-          sub,
-          "M.Sc AI & ML student at CIT Coimbatore building explainable AI engines, knowledge graphs, and responsive web applications.",
-          {
-            label: "Copy",
-            color: "#f97316",
-            fg: "#ffffff",
-            charMs: 12,
-            holdMs: 360,
-          },
-          runId
-        );
+      // Clean up previous run if replaying
+      const prevCleanups = activeCleanups.get(stageId);
+      if (prevCleanups) {
+        prevCleanups.forEach((fn) => fn());
       }
-    );
+      stage.innerHTML = "";
+      playedStages.add(stageId);
 
-    /* Three simultaneous column agents: Layout (blue), UI (violet), Agent #1 (gold) */
-    footerCtrl.wait(220, runId, function () {
-      footerCtrl.clickVisitList(
-        colSitemap,
-        {
-          label: "Layout",
-          color: "#0099ff",
-          fg: "#ffffff",
-          stepMs: 210,
-          pauseMs: 80,
+      const cleanups = scene.map((actor) =>
+        animatePointerPath(stage, actor.profile, actor.steps, actor.delay)
+      );
+      activeCleanups.set(stageId, cleanups);
+    }
+
+    if ("IntersectionObserver" in window) {
+      const stageObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              const stageId = entry.target.dataset.collabStageId;
+              if (stageId) playStage(stageId);
+            }
+          });
         },
-        runId
+        { threshold: 0.25 }
       );
-    });
 
-    footerCtrl.wait(340, runId, function () {
-      footerCtrl.clickVisitList(
-        colProjects,
-        {
-          label: "UI",
-          color: "#8b5cf6",
-          fg: "#ffffff",
-          stepMs: 230,
-          pauseMs: 90,
-        },
-        runId
-      );
-    });
-
-    footerCtrl.wait(480, runId, function () {
-      footerCtrl.clickVisitList(
-        colSocial,
-        {
-          label: "Agent #1",
-          color: "#eab308",
-          fg: "#111111",
-          stepMs: 230,
-          pauseMs: 90,
-        },
-        runId
-      );
-    });
-
-    /* Emerald Button drags selection box over the footer CTA */
-    footerCtrl.wait(980, runId, function () {
-      footerCtrl.dragBoxElement(
-        cta,
-        {
-          label: "Button",
-          color: "#10b981",
-          fg: "#07140f",
-          tint: "rgba(16, 185, 129, 0.16)",
-          radius: "999px",
-          pad: 6,
-          dragMs: 560,
-          revealTarget: true,
-        },
-        runId
-      );
-    });
-
-    /* Hot-Pink Motion vertical wipe reveals HAYAKREEV wordmark */
-    footerCtrl.wait(1260, runId, function () {
-      footerCtrl.wipeRevealWordmark(
-        wordmark,
-        { label: "Motion", duration: 960 },
-        runId
-      );
-    });
-  }
-
-  /* Wire triggers across all capsules */
-  window.addEventListener("DOMContentLoaded", function () {
-    window.setTimeout(playHeroShowcase, 260);
-
-    observeOnce(
-      document.getElementById("projects"),
-      playProjectsShowcase,
-      0.16
-    );
-    observeOnce(document.getElementById("about"), playAboutShowcase, 0.24);
-    observeOnce(
-      document.getElementById("institutions"),
-      playInstitutionsShowcase,
-      0.28
-    );
-    observeOnce(
-      document.getElementById("capabilities"),
-      playCapabilitiesShowcase,
-      0.22
-    );
-    observeOnce(
-      document.getElementById("credentials"),
-      playCredentialsShowcase,
-      0.18
-    );
-    observeOnce(document.getElementById("contact"), playContactShowcase, 0.22);
-    observeOnce(
-      document.getElementById("collabFooter"),
-      playFooterShowcase,
-      0.22
-    );
-
-    var replayBtn = document.getElementById("replayFooterAnim");
-    if (replayBtn) {
-      replayBtn.addEventListener("click", function () {
-        playFooterShowcase();
+      Object.keys(STAGE_SCENES).forEach((stageId) => {
+        const stageEl = document.getElementById(stageId);
+        const parentSection = stageEl?.parentElement;
+        if (parentSection) {
+          parentSection.dataset.collabStageId = stageId;
+          stageObserver.observe(parentSection);
+        }
       });
     }
-  });
+
+    const replayBtn = document.getElementById("replayFooterAnim");
+    if (replayBtn) {
+      replayBtn.addEventListener("click", () => {
+        playedStages.clear();
+        playStage("footerCollabStage", true);
+      });
+    }
+  }
 })();
+
