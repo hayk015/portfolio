@@ -111,7 +111,6 @@
     });
   }
 
-  // Active nav highlight based on visible section
   const spySections = navLinks
     .map((link) => {
       const id = link.getAttribute("href")?.replace("#", "");
@@ -143,10 +142,11 @@
   updateActiveNav();
 
   /* --------------------------------------------------------------------------
-     3. SUBTLE HERO PARALLAX ON SCROLL (COMPOSITOR-ONLY TRANSFORM)
+     3. PORTFON SCROLL-DRIVEN PARALLAX ON HERO DISPLAY, ARCH & FLOATING BOXES
      -------------------------------------------------------------------------- */
   const heroDisplayWord = document.getElementById("heroDisplayWord");
   const heroArch = document.querySelector(".pf-hero-arch-frame");
+  const floatBoxes = Array.from(document.querySelectorAll(".pf-float-box"));
 
   if (!prefersReducedMotion && heroDisplayWord && heroArch) {
     let ticking = false;
@@ -156,9 +156,14 @@
         if (ticking) return;
         ticking = true;
         window.requestAnimationFrame(() => {
-          const y = Math.min(window.scrollY, 600);
-          heroDisplayWord.style.transform = `translate3d(0, ${y * 0.14}px, 0)`;
-          heroArch.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
+          const y = Math.min(window.scrollY, 680);
+          heroDisplayWord.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
+          heroArch.style.transform = `translate3d(0, ${y * 0.07}px, 0)`;
+          floatBoxes.forEach((box, idx) => {
+            const dir = idx % 2 === 0 ? -1 : 1;
+            const speed = 0.08 + idx * 0.025;
+            box.style.marginTop = `${y * speed * dir * 0.45}px`;
+          });
           ticking = false;
         });
       },
@@ -184,7 +189,7 @@
       return;
     }
 
-    const duration = 900;
+    const duration = 950;
     const start = performance.now();
 
     function step(now) {
@@ -218,12 +223,10 @@
           }
         });
       },
-      { threshold: 0.08, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -28px 0px" }
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
-
-    // Trigger immediately visible counters
     document.querySelectorAll(".pf-hero .pf-count").forEach(animateCounter);
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
@@ -416,13 +419,7 @@
       a.target = "_blank";
       a.rel = "noopener noreferrer";
       a.textContent = link.label;
-      a.className = link.primary ? "pf-submit-btn" : "pf-ghost-btn";
-      if (link.primary) {
-        a.style.padding = "0 26px";
-        a.style.display = "inline-flex";
-        a.style.alignItems = "center";
-        a.style.height = "46px";
-      }
+      a.className = link.primary ? "pf-modal-primary-link" : "pf-ghost-btn";
       modalLinks.appendChild(a);
     });
 
@@ -463,6 +460,13 @@
      -------------------------------------------------------------------------- */
   const contactForm = document.getElementById("contactForm");
   const formStatus = document.getElementById("formStatus");
+  let userTouchedForm = false;
+
+  if (contactForm) {
+    contactForm.addEventListener("input", () => {
+      userTouchedForm = true;
+    });
+  }
 
   if (contactForm && formStatus) {
     contactForm.addEventListener("submit", (e) => {
@@ -567,15 +571,28 @@
   }
 
   /* --------------------------------------------------------------------------
-     12. COLLABORATIVE MULTI-POINTER CHOREOGRAPHY ENGINE (FROM PREVIOUS BUILD)
+     12. MULTI-COLOR COLLABORATIVE POINTERS + LIVE TEXT TYPING ENGINE
+     6 distinct, high-contrast harmonious pointer colors with character-by-character
+     typing, blinking caret, Figma bounding boxes, and click ripples!
      -------------------------------------------------------------------------- */
   if (!prefersReducedMotion) {
     const POINTER_PROFILES = {
-      hayakreev: { label: "Hayakreev", color: "#3458ff" },
-      ai: { label: "TRACE · AI", color: "#03236d" },
-      ux: { label: "UI / UX", color: "#101010" },
-      reviewer: { label: "Reviewer", color: "#5269e6" }
+      hayakreev: { label: "Hayakreev", color: "#3458ff" }, // Electric Cobalt
+      trace: { label: "TRACE · AI", color: "#10b981" },    // Emerald Mint
+      echohive: { label: "EchoHive", color: "#f43f5e" },   // Vibrant Coral
+      ux: { label: "UI / UX", color: "#f59e0b" },          // Warm Amber
+      graph: { label: "Graph AI", color: "#8b5cf6" },      // Vivid Violet
+      reviewer: { label: "Reviewer", color: "#06b6d4" }    // Cyan Sky
     };
+
+    const originalTextStore = new WeakMap();
+
+    function ensureOriginalText(target) {
+      if (!originalTextStore.has(target)) {
+        originalTextStore.set(target, target.textContent || "");
+      }
+      return originalTextStore.get(target);
+    }
 
     function createPointerNode(profileKey) {
       const profile = POINTER_PROFILES[profileKey] || POINTER_PROFILES.hayakreev;
@@ -584,11 +601,11 @@
       el.style.setProperty("--pointer-color", profile.color);
       el.innerHTML = `
         <svg class="collab-pointer-arrow" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-          <path d="M4.5 3.5L19.5 10.6L12.4 13.1L9.8 20.2L4.5 3.5Z" fill="${profile.color}" stroke="#ffffff" stroke-width="1.6" stroke-linejoin="round"/>
+          <path d="M4.5 3.5L19.5 10.6L12.4 13.1L9.8 20.2L4.5 3.5Z" fill="${profile.color}" stroke="#ffffff" stroke-width="1.7" stroke-linejoin="round"/>
         </svg>
-        <span class="collab-pointer-tag">${profile.label}</span>
+        <span class="collab-pointer-tag">${profile.label}<span class="collab-pointer-typing-pill"></span></span>
       `;
-      return { el, color: profile.color };
+      return { el, color: profile.color, label: profile.label };
     }
 
     function getRelativePoint(stage, selector, rx = 0.5, ry = 0.5) {
@@ -601,7 +618,8 @@
         return {
           x: stageRect.width * rx,
           y: stageRect.height * ry,
-          rect: null
+          rect: null,
+          target: null
         };
       }
       const r = target.getBoundingClientRect();
@@ -613,7 +631,8 @@
           top: r.top - stageRect.top,
           width: r.width,
           height: r.height
-        }
+        },
+        target
       };
     }
 
@@ -627,29 +646,40 @@
       window.setTimeout(() => ripple.remove(), 700);
     }
 
-    function flashSelectionBox(stage, rect, color, duration = 1100) {
-      if (!rect) return;
+    function showSelectionBox(stage, rect, color, label) {
+      if (!rect) return null;
       const box = document.createElement("div");
       box.className = "collab-selection-box";
       box.style.setProperty("--pointer-color", color);
-      box.style.left = `${rect.left - 4}px`;
-      box.style.top = `${rect.top - 4}px`;
-      box.style.width = `${rect.width + 8}px`;
-      box.style.height = `${rect.height + 8}px`;
+      box.style.left = `${rect.left - 6}px`;
+      box.style.top = `${rect.top - 6}px`;
+      box.style.width = `${rect.width + 12}px`;
+      box.style.height = `${rect.height + 12}px`;
+      if (label) {
+        const tag = document.createElement("span");
+        tag.className = "collab-selection-label";
+        tag.textContent = label;
+        box.appendChild(tag);
+      }
       stage.appendChild(box);
       requestAnimationFrame(() => box.classList.add("is-visible"));
-      window.setTimeout(() => {
-        box.classList.remove("is-visible");
-        window.setTimeout(() => box.remove(), 320);
-      }, duration);
+      return box;
+    }
+
+    function removeSelectionBox(box) {
+      if (!box) return;
+      box.classList.remove("is-visible");
+      window.setTimeout(() => box.remove(), 320);
     }
 
     function animatePointerPath(stage, profileKey, steps, startDelay = 0) {
-      const { el, color } = createPointerNode(profileKey);
+      const { el, color, label } = createPointerNode(profileKey);
+      const typingPill = el.querySelector(".collab-pointer-typing-pill");
       stage.appendChild(el);
 
       let cancelled = false;
       const timers = [];
+      const restoreTasks = [];
 
       function schedule(fn, ms) {
         const id = window.setTimeout(() => {
@@ -664,7 +694,7 @@
           if (cancelled || !stage.isConnected) return;
           const t = Math.min((now - start) / duration, 1);
           const ease = t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
-          const arcY = Math.sin(t * Math.PI) * -14;
+          const arcY = Math.sin(t * Math.PI) * -16;
           const cx = fromX + (toX - fromX) * ease;
           const cy = fromY + (toY - fromY) * ease + arcY;
           el.style.transform = `translate3d(${cx}px, ${cy}px, 0)`;
@@ -677,6 +707,107 @@
         requestAnimationFrame(frame);
       }
 
+      function performLiveTyping(target, step, box, done) {
+        const fullText = ensureOriginalText(target);
+        if (!fullText) {
+          done();
+          return;
+        }
+
+        // Preserve layout height so typing never causes page jump
+        const prevMinHeight = target.style.minHeight;
+        target.style.minHeight = `${Math.ceil(target.getBoundingClientRect().height)}px`;
+
+        const textSpan = document.createElement("span");
+        const caret = document.createElement("span");
+        caret.className = "collab-caret";
+        caret.style.setProperty("--caret-color", color);
+
+        target.textContent = "";
+        target.appendChild(textSpan);
+        target.appendChild(caret);
+
+        if (typingPill) typingPill.textContent = " · typing";
+
+        const restore = () => {
+          target.textContent = fullText;
+          target.style.minHeight = prevMinHeight;
+          if (typingPill) typingPill.textContent = "";
+          removeSelectionBox(box);
+        };
+        restoreTasks.push(restore);
+
+        let idx = 0;
+        const speed = step.typeSpeed || 28;
+        const stageRect = stage.getBoundingClientRect();
+
+        function typeNext() {
+          if (cancelled || !stage.isConnected) {
+            restore();
+            return;
+          }
+          idx++;
+          textSpan.textContent = fullText.slice(0, idx);
+
+          // Follow the live blinking caret smoothly with the colored pointer!
+          const caretRect = caret.getBoundingClientRect();
+          if (caretRect.width > 0 || caretRect.height > 0) {
+            const px = caretRect.left - stageRect.left + 4;
+            const py = caretRect.top - stageRect.top + caretRect.height * 0.65;
+            el.style.transform = `translate3d(${px}px, ${py}px, 0)`;
+          }
+
+          if (idx < fullText.length) {
+            schedule(typeNext, speed);
+          } else {
+            schedule(() => {
+              restore();
+              done();
+            }, step.dwell || 520);
+          }
+        }
+
+        schedule(typeNext, 110);
+      }
+
+      function performPlaceholderTyping(inputEl, previewText, step, box, done) {
+        if (!inputEl || userTouchedForm || document.activeElement === inputEl) {
+          removeSelectionBox(box);
+          done();
+          return;
+        }
+        const origPlaceholder = inputEl.getAttribute("placeholder") || "";
+        if (typingPill) typingPill.textContent = " · typing";
+
+        const restore = () => {
+          if (!userTouchedForm) inputEl.setAttribute("placeholder", origPlaceholder);
+          if (typingPill) typingPill.textContent = "";
+          removeSelectionBox(box);
+        };
+        restoreTasks.push(restore);
+
+        let idx = 0;
+        function tick() {
+          if (cancelled || userTouchedForm || document.activeElement === inputEl) {
+            restore();
+            done();
+            return;
+          }
+          idx++;
+          inputEl.setAttribute("placeholder", previewText.slice(0, idx) + "|");
+          if (idx < previewText.length) {
+            schedule(tick, step.typeSpeed || 34);
+          } else {
+            inputEl.setAttribute("placeholder", previewText);
+            schedule(() => {
+              restore();
+              done();
+            }, step.dwell || 900);
+          }
+        }
+        schedule(tick, 120);
+      }
+
       schedule(() => {
         const first = getRelativePoint(
           stage,
@@ -684,8 +815,8 @@
           steps[0].rx ?? 0.5,
           steps[0].ry ?? 0.5
         );
-        const entryX = steps[0].entryX ?? Math.max(24, first.x - 140);
-        const entryY = steps[0].entryY ?? Math.max(24, first.y - 60);
+        const entryX = steps[0].entryX ?? Math.max(24, first.x - 160);
+        const entryY = steps[0].entryY ?? Math.max(24, first.y - 70);
 
         el.style.transform = `translate3d(${entryX}px, ${entryY}px, 0)`;
         el.classList.add("is-active");
@@ -698,7 +829,7 @@
             schedule(() => {
               el.classList.remove("is-active");
               schedule(() => el.remove(), 420);
-            }, 650);
+            }, 600);
             return;
           }
           const step = steps[i];
@@ -708,16 +839,44 @@
             step.rx ?? 0.5,
             step.ry ?? 0.5
           );
-          moveTo(curX, curY, pt.x, pt.y, step.duration || 850, () => {
+          moveTo(curX, curY, pt.x, pt.y, step.duration || 820, () => {
             curX = pt.x;
             curY = pt.y;
-            if (step.click) {
+            if (step.click || step.typeText || step.typePlaceholder) {
               spawnRipple(stage, pt.x, pt.y, color);
             }
-            if (step.select && pt.rect) {
-              flashSelectionBox(stage, pt.rect, color, step.dwell || 950);
+
+            let box = null;
+            if ((step.select || step.typeText || step.typePlaceholder) && pt.rect) {
+              box = showSelectionBox(stage, pt.rect, color, step.boxLabel || label);
             }
-            schedule(() => runStep(i + 1), step.dwell || 420);
+
+            if (step.typeText && pt.target) {
+              performLiveTyping(pt.target, step, box, () => {
+                // Re-sync pointer coordinates to end of text
+                const afterPt = getRelativePoint(stage, pt.target, 0.92, 0.55);
+                curX = afterPt.x;
+                curY = afterPt.y;
+                runStep(i + 1);
+              });
+              return;
+            }
+
+            if (step.typePlaceholder && pt.target) {
+              performPlaceholderTyping(
+                pt.target,
+                step.typePlaceholder,
+                step,
+                box,
+                () => runStep(i + 1)
+              );
+              return;
+            }
+
+            schedule(() => {
+              removeSelectionBox(box);
+              runStep(i + 1);
+            }, step.dwell || 520);
           });
         }
 
@@ -727,6 +886,7 @@
       return () => {
         cancelled = true;
         timers.forEach((id) => window.clearTimeout(id));
+        restoreTasks.forEach((fn) => fn());
         el.remove();
       };
     }
@@ -735,77 +895,259 @@
       heroCollabStage: [
         {
           profile: "hayakreev",
-          delay: 350,
+          delay: 450,
           steps: [
-            { selector: ".pf-hero-arch-frame", rx: 0.72, ry: 0.28, duration: 900, click: true, dwell: 500 },
-            { selector: ".pf-hero-name", rx: 0.48, ry: 0.5, duration: 850, select: true, dwell: 800 },
-            { selector: ".pf-hero-actions .pf-btn", rx: 0.55, ry: 0.5, duration: 820, click: true, dwell: 550 }
+            {
+              selector: "#heroNameType",
+              rx: 0.12,
+              ry: 0.5,
+              duration: 780,
+              typeText: true,
+              typeSpeed: 36,
+              boxLabel: "Hayakreev · editing",
+              dwell: 520
+            },
+            {
+              selector: ".pf-hero-actions .pf-btn",
+              rx: 0.52,
+              ry: 0.5,
+              duration: 820,
+              click: true,
+              dwell: 500
+            }
           ]
         },
         {
-          profile: "ai",
-          delay: 850,
+          profile: "trace",
+          delay: 780,
           steps: [
-            { selector: ".pf-hero-counters", rx: 0.4, ry: 0.35, duration: 920, select: true, dwell: 750 },
-            { selector: ".pf-hero-quicklinks", rx: 0.35, ry: 0.5, duration: 860, click: true, dwell: 550 }
+            {
+              selector: "#heroFloatBox2",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 840,
+              click: true,
+              select: true,
+              dwell: 620
+            },
+            {
+              selector: ".pf-counter-box--1",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 860,
+              select: true,
+              click: true,
+              dwell: 650
+            }
+          ]
+        },
+        {
+          profile: "ux",
+          delay: 1150,
+          steps: [
+            {
+              selector: "#heroFloatBox1",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 860,
+              click: true,
+              select: true,
+              dwell: 600
+            },
+            {
+              selector: "#heroRoleType",
+              rx: 0.14,
+              ry: 0.5,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 22,
+              boxLabel: "UI / UX · typing",
+              dwell: 520
+            }
           ]
         }
       ],
       aboutCollabStage: [
         {
           profile: "ux",
-          delay: 250,
+          delay: 260,
           steps: [
-            { selector: ".pf-about-manifesto", rx: 0.35, ry: 0.5, duration: 880, select: true, dwell: 700 },
-            { selector: ".pf-stat-card", rx: 0.5, ry: 0.45, duration: 850, click: true, dwell: 500 }
+            {
+              selector: "#aboutCardType",
+              rx: 0.15,
+              ry: 0.5,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 30,
+              boxLabel: "UI / UX · editing",
+              dwell: 600
+            }
+          ]
+        },
+        {
+          profile: "graph",
+          delay: 640,
+          steps: [
+            {
+              selector: ".pf-stat-card--accent",
+              rx: 0.5,
+              ry: 0.45,
+              duration: 860,
+              select: true,
+              click: true,
+              dwell: 680
+            },
+            {
+              selector: ".pf-moving-boxes-wrap",
+              rx: 0.45,
+              ry: 0.5,
+              duration: 820,
+              click: true,
+              dwell: 520
+            }
           ]
         }
       ],
       projectsCollabStage: [
         {
-          profile: "ai",
-          delay: 200,
+          profile: "trace",
+          delay: 220,
           steps: [
-            { selector: "[data-project-id='trace'] .pf-project-title", rx: 0.4, ry: 0.5, duration: 850, select: true, dwell: 700 },
-            { selector: "[data-project-id='trace'] .pf-btn", rx: 0.5, ry: 0.5, duration: 800, click: true, dwell: 550 }
+            {
+              selector: "#projTitle1",
+              rx: 0.15,
+              ry: 0.5,
+              duration: 780,
+              typeText: true,
+              typeSpeed: 34,
+              boxLabel: "TRACE · AI",
+              dwell: 600
+            },
+            {
+              selector: "[data-project-id='trace'] .pf-btn",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 760,
+              click: true,
+              dwell: 520
+            }
           ]
         },
         {
-          profile: "hayakreev",
-          delay: 680,
+          profile: "echohive",
+          delay: 620,
           steps: [
-            { selector: "[data-project-id='echohive'] .pf-project-media", rx: 0.5, ry: 0.5, duration: 920, click: true, dwell: 600 },
-            { selector: "[data-project-id='echohive'] .pf-project-title", rx: 0.45, ry: 0.5, duration: 840, select: true, dwell: 700 }
+            {
+              selector: "#projTitle2",
+              rx: 0.15,
+              ry: 0.5,
+              duration: 860,
+              typeText: true,
+              typeSpeed: 34,
+              boxLabel: "EchoHive · live",
+              dwell: 620
+            }
           ]
         }
       ],
       capCollabStage: [
         {
-          profile: "ux",
-          delay: 220,
+          profile: "graph",
+          delay: 240,
           steps: [
-            { selector: ".pf-service-panel.is-active", rx: 0.5, ry: 0.35, duration: 840, select: true, dwell: 750 },
-            { selector: ".pf-service-cta-card .pf-btn", rx: 0.5, ry: 0.5, duration: 860, click: true, dwell: 550 }
+            {
+              selector: "#services-heading",
+              rx: 0.2,
+              ry: 0.5,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 28,
+              boxLabel: "Graph AI · typing",
+              dwell: 600
+            }
+          ]
+        },
+        {
+          profile: "reviewer",
+          delay: 720,
+          steps: [
+            {
+              selector: ".pf-service-panel.is-active",
+              rx: 0.5,
+              ry: 0.35,
+              duration: 840,
+              select: true,
+              click: true,
+              dwell: 650
+            },
+            {
+              selector: ".pf-service-cta-card .pf-btn",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 800,
+              click: true,
+              dwell: 500
+            }
           ]
         }
       ],
       tracksCollabStage: [
         {
-          profile: "reviewer",
-          delay: 240,
+          profile: "trace",
+          delay: 220,
           steps: [
-            { selector: ".pf-track-card--featured", rx: 0.42, ry: 0.25, duration: 860, select: true, dwell: 750 },
-            { selector: ".pf-track-card--featured .pf-btn", rx: 0.5, ry: 0.5, duration: 800, click: true, dwell: 500 }
+            {
+              selector: "#trackTitle1",
+              rx: 0.2,
+              ry: 0.5,
+              duration: 800,
+              typeText: true,
+              typeSpeed: 40,
+              boxLabel: "TRACE · AI",
+              dwell: 580
+            }
+          ]
+        },
+        {
+          profile: "echohive",
+          delay: 520,
+          steps: [
+            {
+              selector: "#trackTitle2",
+              rx: 0.2,
+              ry: 0.5,
+              duration: 840,
+              typeText: true,
+              typeSpeed: 38,
+              boxLabel: "EchoHive",
+              dwell: 600
+            }
           ]
         }
       ],
       honoursCollabStage: [
         {
-          profile: "ai",
+          profile: "ux",
           delay: 240,
           steps: [
-            { selector: ".pf-honour-slide", rx: 0.45, ry: 0.35, duration: 860, select: true, dwell: 700 },
-            { selector: "#honourNext", rx: 0.5, ry: 0.5, duration: 780, click: true, dwell: 480 }
+            {
+              selector: "#honourTitle1",
+              rx: 0.18,
+              ry: 0.5,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 32,
+              boxLabel: "1st Prize",
+              dwell: 620
+            },
+            {
+              selector: "#honourNext",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 780,
+              click: true,
+              dwell: 480
+            }
           ]
         }
       ],
@@ -814,8 +1156,25 @@
           profile: "reviewer",
           delay: 220,
           steps: [
-            { selector: ".pf-faq-card .pf-btn", rx: 0.5, ry: 0.5, duration: 850, click: true, dwell: 520 },
-            { selector: ".pf-faq-item.is-open .pf-faq-trigger", rx: 0.55, ry: 0.5, duration: 860, select: true, dwell: 720 }
+            {
+              selector: "#faq-heading",
+              rx: 0.18,
+              ry: 0.45,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 28,
+              boxLabel: "Reviewer · Q&A",
+              dwell: 580
+            },
+            {
+              selector: ".pf-faq-item.is-open .pf-faq-trigger",
+              rx: 0.55,
+              ry: 0.5,
+              duration: 800,
+              click: true,
+              select: true,
+              dwell: 620
+            }
           ]
         }
       ],
@@ -824,8 +1183,39 @@
           profile: "hayakreev",
           delay: 220,
           steps: [
-            { selector: ".pf-filter-bar", rx: 0.5, ry: 0.5, duration: 820, click: true, dwell: 480 },
-            { selector: ".pf-cert-card", rx: 0.5, ry: 0.42, duration: 860, select: true, dwell: 720 }
+            {
+              selector: "#creds-heading",
+              rx: 0.15,
+              ry: 0.5,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 28,
+              boxLabel: "Verified · 06",
+              dwell: 580
+            }
+          ]
+        },
+        {
+          profile: "graph",
+          delay: 640,
+          steps: [
+            {
+              selector: ".pf-filter-bar",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 800,
+              click: true,
+              dwell: 450
+            },
+            {
+              selector: ".pf-cert-card",
+              rx: 0.5,
+              ry: 0.42,
+              duration: 840,
+              select: true,
+              click: true,
+              dwell: 680
+            }
           ]
         }
       ],
@@ -834,23 +1224,77 @@
           profile: "hayakreev",
           delay: 200,
           steps: [
-            { selector: ".pf-footer-headline", rx: 0.52, ry: 0.48, duration: 860, select: true, dwell: 800 },
-            { selector: ".pf-footer-direct .pf-btn", rx: 0.52, ry: 0.5, duration: 820, click: true, dwell: 620 }
+            {
+              selector: "#footerHeadlineType",
+              rx: 0.15,
+              ry: 0.45,
+              duration: 820,
+              typeText: true,
+              typeSpeed: 32,
+              boxLabel: "Hayakreev · typing",
+              dwell: 640
+            },
+            {
+              selector: ".pf-footer-direct .pf-btn",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 780,
+              click: true,
+              dwell: 540
+            }
           ]
         },
         {
           profile: "ux",
-          delay: 520,
+          delay: 540,
           steps: [
-            { selector: "#firstName", rx: 0.45, ry: 0.5, duration: 860, click: true, dwell: 480 },
-            { selector: "#contactSubmitBtn", rx: 0.5, ry: 0.5, duration: 840, click: true, select: true, dwell: 780 }
+            {
+              selector: "#projectNote",
+              rx: 0.45,
+              ry: 0.45,
+              duration: 840,
+              typePlaceholder: "Hi Hayakreev, let's collaborate on an AI/ML project...",
+              typeSpeed: 34,
+              boxLabel: "UI / UX · drafting",
+              dwell: 950
+            },
+            {
+              selector: "#contactSubmitBtn",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 780,
+              click: true,
+              dwell: 540
+            }
           ]
         },
         {
-          profile: "ai",
-          delay: 900,
+          profile: "trace",
+          delay: 920,
           steps: [
-            { selector: ".pf-footer-nav", rx: 0.45, ry: 0.5, duration: 880, click: true, dwell: 620 }
+            {
+              selector: ".pf-footer-nav",
+              rx: 0.48,
+              ry: 0.5,
+              duration: 860,
+              click: true,
+              select: true,
+              dwell: 620
+            }
+          ]
+        },
+        {
+          profile: "echohive",
+          delay: 1220,
+          steps: [
+            {
+              selector: ".pf-footer-socials",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 840,
+              click: true,
+              dwell: 560
+            }
           ]
         }
       ]
@@ -865,7 +1309,6 @@
       const scene = STAGE_SCENES[stageId];
       if (!stage || !scene) return;
 
-      // Clean up previous run if replaying
       const prevCleanups = activeCleanups.get(stageId);
       if (prevCleanups) {
         prevCleanups.forEach((fn) => fn());
@@ -889,7 +1332,7 @@
             }
           });
         },
-        { threshold: 0.25 }
+        { threshold: 0.2 }
       );
 
       Object.keys(STAGE_SCENES).forEach((stageId) => {
@@ -911,4 +1354,3 @@
     }
   }
 })();
-
