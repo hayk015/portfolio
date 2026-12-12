@@ -12,8 +12,8 @@
     trace: {
       meta: "Sep 2026 · 1st Prize — IGGNITRON 24-Hour Hackathon (KPR Institute of Technology)",
       title: "TRACE — Traceable Reasoning & Compliance Engine",
-      img: "/src/assets/images/project_trace_engine_1796663742614.jpg",
-      alt: "TRACE compliance engine knowledge graph artwork",
+      img: "/assets/aistudio/image_6a5f5e25.png",
+      alt: "TRACE Copilot legal and compliance AI assistant interface",
       desc: "An enterprise AI system engineered in 24 hours for regulatory document intelligence, automated obligation extraction, and verifiable graph-backed compliance reasoning.",
       highlights: [
         "Extracts regulatory obligations from unstructured policies into structured Neo4j provenance graphs.",
@@ -28,8 +28,8 @@
     echohive: {
       meta: "Dec 2026 · Live Deployed AI Organizational Memory Platform",
       title: "EchoHive — Citation-Grounded Org Memory AI",
-      img: "/src/assets/images/project_echohive_memory_1796663744993.jpg",
-      alt: "EchoHive organizational memory timeline artwork",
+      img: "/assets/aistudio/image_e91d8f4c.png",
+      alt: "EchoHive organizational memory chat workspace interface",
       desc: "A secure organizational memory engine that preserves team decisions across projects with strict access control enforced prior to LLM retrieval.",
       highlights: [
         "Pre-LLM dataset RBAC/ACL enforcement ensures private team records never leak into unauthorized prompts.",
@@ -38,44 +38,41 @@
       ],
       stack: "React 19 · TypeScript · Node.js · Gemini AI · PostgreSQL · pgvector · Cognee",
       links: [
-        { label: "Open Live App ↗", href: "https://echo-hive-five.vercel.app", primary: true },
+        { label: "Open Live App ↗", href: "https://echo-hive-five.vercel.app/", primary: true },
         { label: "View on GitHub ↗", href: "https://github.com/Nimaai2007/Echo-Hive", primary: false }
       ]
     },
     cricket: {
-      meta: "Nov 2025 · Responsive UI/UX Design System & Frontend Build",
+      meta: "Nov 2025 · Live Responsive UI/UX Design System & Frontend Build",
       title: "Cricket Platform — Multi-Device UI/UX",
-      img: "/src/assets/images/project_cricket_ui_1796663745566.jpg",
-      alt: "Cricket platform UI/UX responsive design system",
-      desc: "End-to-end product design and frontend implementation for a modern cricket information platform covering match centers, schedules, rankings, and dense scorecards.",
+      img: "/assets/aistudio/image_e7d1fd2b.png",
+      alt: "Cricket Platform ICC team rankings interface",
+      desc: "End-to-end product design and frontend implementation for a modern cricket information platform covering match centers, fixtures, ICC team rankings, and structured scorecards.",
       highlights: [
-        "Designed modular component libraries in Figma with consistent typography, spacing, and scorecard hierarchy.",
+        "Designed modular component libraries in Figma with clear hierarchy across Test, ODI, and T20 rankings.",
         "Engineered fluid layouts for desktop, tablet, and mobile viewports without horizontal overflow.",
-        "Focused on scannable live match data and clear navigation across fixtures and team analytics."
+        "Focused on scannable live match data and clear navigation across fixtures, news, and team analytics."
       ],
       stack: "Figma · Design Systems · HTML5 · CSS3 · JavaScript · Responsive Web",
       links: [
-        { label: "View on GitHub ↗", href: "https://github.com/hayk015/Cricket-website-UI", primary: true }
+        { label: "Open Live Site ↗", href: "https://cricket-ui.netlify.app", primary: true },
+        { label: "View on GitHub ↗", href: "https://github.com/hayk015/Cricket_website_UI", primary: false }
       ]
     },
-    sqc: {
-      meta: "Apr 2026 · 3rd Prize InnovatX CIT · 2nd Prize Paper Presentation (SNS)",
-      title: "SQC Analyzer — Statistical Quality Control AI",
-      img: "/src/assets/images/capability_ai_systems_1796663746805.jpg",
-      alt: "SQC Analyzer statistical process control precision grid",
-      desc: "An applied statistical analytics engine designed to monitor real-world fibre industry process stability, variance shifts, and control-chart anomalies.",
+    apuroopaa: {
+      meta: "2026 · Live Brand Showcase & Product Catalog · Coimbatore",
+      title: "Apuroopaa Silvers — Luxury Silverware Catalog UI",
+      img: "/assets/aistudio/image_93b2caec.png",
+      alt: "Apuroopaa Silvers handcrafted pure silver jewelry brand catalog interface",
+      desc: "A refined editorial brand website and interactive product catalog crafted for Coimbatore's Apuroopaa Silvers, pairing heritage silverware storytelling with catalog browsing and direct inquiry.",
       highlights: [
-        "Automates X-bar, R-chart, and variance tracking diagnostics for continuous industrial quality assurance.",
-        "Earned 3rd Prize at InnovatX 2026 (CIT Coimbatore) and 2nd Prize for SPC research paper at SNS College of Technology.",
-        "Implemented with Python scientific libraries (SciPy, NumPy, pandas) and R statistical modeling."
+        "Showcases handcrafted pure silver beads malas, sacred adornments, and heirloom collections with full-bleed editorial carousels.",
+        "Integrates a live per-gram silver rate ticker, instant catalog search, wishlist, and bag preview alongside WhatsApp inquiry links.",
+        "Built as a fast, responsive frontend catalog storefront without payment gateway or order tracking overhead."
       ],
-      stack: "Python · SciPy · NumPy · pandas · R · Statistical Process Control",
+      stack: "React · Next.js · TypeScript · Tailwind CSS · Brand & Catalog UI/UX · Vercel",
       links: [
-        {
-          label: "Verify Research Certificate ↗",
-          href: "https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing",
-          primary: true
-        }
+        { label: "Open Live Site ↗", href: "https://apuroopaa.vercel.app/", primary: true }
       ]
     }
   };
@@ -146,7 +143,7 @@
      -------------------------------------------------------------------------- */
   const heroDisplayWord = document.getElementById("heroDisplayWord");
   const heroArch = document.querySelector(".pf-hero-arch-frame");
-  const floatBoxes = Array.from(document.querySelectorAll(".pf-float-box"));
+  const floatPills = Array.from(document.querySelectorAll(".pf-hero-pill"));
 
   if (!prefersReducedMotion && heroDisplayWord && heroArch) {
     let ticking = false;
@@ -157,18 +154,176 @@
         ticking = true;
         window.requestAnimationFrame(() => {
           const y = Math.min(window.scrollY, 680);
-          heroDisplayWord.style.transform = `translate3d(0, ${y * 0.18}px, 0)`;
-          heroArch.style.transform = `translate3d(0, ${y * 0.07}px, 0)`;
-          floatBoxes.forEach((box, idx) => {
+          heroDisplayWord.style.transform = `translate3d(0, ${y * 0.16}px, 0)`;
+          heroArch.style.transform = `translate3d(0, ${y * 0.06}px, 0)`;
+          floatPills.forEach((pill, idx) => {
             const dir = idx % 2 === 0 ? -1 : 1;
-            const speed = 0.08 + idx * 0.025;
-            box.style.marginTop = `${y * speed * dir * 0.45}px`;
+            pill.style.marginTop = `${y * 0.07 * dir}px`;
           });
           ticking = false;
         });
       },
       { passive: true }
     );
+  }
+
+  /* --------------------------------------------------------------------------
+     3B. SCROLL-DRIVEN MOVING BOXES: HERO -> ABOUT ME GLIDE
+     The two boxes (Projects Built & Shipped + Hackathon & Research Prizes)
+     travel smoothly from Hero's lower-right stack down into About Me's top row.
+     -------------------------------------------------------------------------- */
+  const mainContent = document.getElementById("main-content");
+  const travelBox1 = document.getElementById("travelCounter1");
+  const travelBox2 = document.getElementById("travelCounter2");
+  const heroAnchor1 = document.getElementById("heroCounter1");
+  const heroAnchor2 = document.getElementById("heroCounter2");
+  const aboutAnchor1 = document.getElementById("aboutStatProjects");
+  const aboutAnchor2 = document.getElementById("aboutStatPrizes");
+
+  if (
+    !prefersReducedMotion &&
+    mainContent &&
+    travelBox1 &&
+    travelBox2 &&
+    heroAnchor1 &&
+    heroAnchor2 &&
+    aboutAnchor1 &&
+    aboutAnchor2
+  ) {
+    let travelEnabled = false;
+    let rects = null;
+    let currentP = 0;
+    let targetP = 0;
+    let rafId = 0;
+
+    function getLayoutRectInMain(el) {
+      let left = 0;
+      let top = 0;
+      let node = el;
+      while (node && node !== mainContent) {
+        left += node.offsetLeft;
+        top += node.offsetTop;
+        node = node.offsetParent;
+      }
+      return {
+        left,
+        top,
+        width: el.offsetWidth,
+        height: el.offsetHeight
+      };
+    }
+
+    function easeInOutCubic(t) {
+      return t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    }
+
+    function computeTargetProgress() {
+      if (!rects) return 0;
+      const startScroll = 16;
+      const endScroll = Math.max(260, rects.e1.top - window.innerHeight * 0.42);
+      const raw = (window.scrollY - startScroll) / (endScroll - startScroll);
+      return Math.max(0, Math.min(1, raw));
+    }
+
+    function applyBoxState(boxEl, startRect, endRect, rawProgress, opts) {
+      const localRaw = Math.max(
+        0,
+        Math.min(1, (rawProgress - opts.delay) / opts.span)
+      );
+      const e = easeInOutCubic(localRaw);
+      const arc = Math.sin(e * Math.PI);
+
+      const x =
+        startRect.left + (endRect.left - startRect.left) * e + arc * opts.arcX;
+      const y = startRect.top + (endRect.top - startRect.top) * e;
+      const w = startRect.width + (endRect.width - startRect.width) * e;
+      const h = startRect.height + (endRect.height - startRect.height) * e;
+      const rot = arc * opts.tiltDeg;
+      const scale = 1 + arc * 0.025;
+      const opacity = opts.startOpacity + (1 - opts.startOpacity) * Math.min(1, e * 1.35);
+
+      boxEl.style.width = `${w.toFixed(2)}px`;
+      boxEl.style.height = `${h.toFixed(2)}px`;
+      boxEl.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) rotate(${rot.toFixed(2)}deg) scale(${scale.toFixed(4)})`;
+      boxEl.style.opacity = opacity.toFixed(3);
+
+      const flying = localRaw > 0.02 && localRaw < 0.98;
+      const landed = localRaw >= 0.98;
+      boxEl.classList.toggle("is-flying", flying);
+      boxEl.classList.toggle("is-landed", landed);
+    }
+
+    function renderTravelBoxes(p) {
+      if (!rects) return;
+      applyBoxState(travelBox1, rects.s1, rects.e1, p, {
+        delay: 0,
+        span: 0.92,
+        arcX: -28,
+        tiltDeg: -2.4,
+        startOpacity: 1
+      });
+      applyBoxState(travelBox2, rects.s2, rects.e2, p, {
+        delay: 0.08,
+        span: 0.92,
+        arcX: 18,
+        tiltDeg: 2.4,
+        startOpacity: 0.72
+      });
+    }
+
+    function stepTravel() {
+      const diff = targetP - currentP;
+      if (Math.abs(diff) < 0.0008) {
+        currentP = targetP;
+        renderTravelBoxes(currentP);
+        rafId = 0;
+        return;
+      }
+      currentP += diff * 0.14;
+      renderTravelBoxes(currentP);
+      rafId = window.requestAnimationFrame(stepTravel);
+    }
+
+    function requestTravelTick() {
+      if (!travelEnabled) return;
+      targetP = computeTargetProgress();
+      if (!rafId) {
+        rafId = window.requestAnimationFrame(stepTravel);
+      }
+    }
+
+    function syncTravelSetup() {
+      const shouldEnable = window.innerWidth > 860;
+      travelEnabled = shouldEnable;
+      document.documentElement.classList.toggle("pf-travel-active", shouldEnable);
+
+      if (!shouldEnable) {
+        if (rafId) {
+          window.cancelAnimationFrame(rafId);
+          rafId = 0;
+        }
+        return;
+      }
+
+      rects = {
+        s1: getLayoutRectInMain(heroAnchor1),
+        s2: getLayoutRectInMain(heroAnchor2),
+        e1: getLayoutRectInMain(aboutAnchor1),
+        e2: getLayoutRectInMain(aboutAnchor2)
+      };
+
+      targetP = computeTargetProgress();
+      currentP = targetP;
+      renderTravelBoxes(currentP);
+    }
+
+    window.addEventListener("scroll", requestTravelTick, { passive: true });
+    window.addEventListener("resize", syncTravelSetup, { passive: true });
+    window.addEventListener("load", syncTravelSetup);
+    if (document.fonts && document.fonts.ready) {
+      document.fonts.ready.then(syncTravelSetup);
+    }
+    syncTravelSetup();
   }
 
   /* --------------------------------------------------------------------------
@@ -227,7 +382,7 @@
     );
 
     revealEls.forEach((el) => revealObserver.observe(el));
-    document.querySelectorAll(".pf-hero .pf-count").forEach(animateCounter);
+    document.querySelectorAll(".pf-hero .pf-count, .pf-travel-layer .pf-count").forEach(animateCounter);
   } else {
     revealEls.forEach((el) => el.classList.add("is-visible"));
     document.querySelectorAll(".pf-count").forEach(animateCounter);
@@ -524,7 +679,7 @@
     let cursorVisible = false;
 
     const interactiveSelector =
-      "a, button, input, textarea, [role='tab'], .pf-project-media, .pf-cert-card, .pf-service-panel";
+      "a, button, input, textarea, [role='tab'], .pf-project-media, .pf-cert-card, .pf-bento-card, .pf-cap-card";
 
     document.addEventListener(
       "mousemove",
@@ -589,7 +744,11 @@
 
     function ensureOriginalText(target) {
       if (!originalTextStore.has(target)) {
-        originalTextStore.set(target, target.textContent || "");
+        const cleanText = (target.textContent || "").replace(/\s+/g, " ").trim();
+        originalTextStore.set(target, {
+          text: cleanText,
+          html: target.innerHTML
+        });
       }
       return originalTextStore.get(target);
     }
@@ -708,7 +867,7 @@
       }
 
       function performLiveTyping(target, step, box, done) {
-        const fullText = ensureOriginalText(target);
+        const { text: fullText, html: origHtml } = ensureOriginalText(target);
         if (!fullText) {
           done();
           return;
@@ -730,7 +889,7 @@
         if (typingPill) typingPill.textContent = " · typing";
 
         const restore = () => {
-          target.textContent = fullText;
+          target.innerHTML = origHtml;
           target.style.minHeight = prevMinHeight;
           if (typingPill) typingPill.textContent = "";
           removeSelectionBox(box);
@@ -895,72 +1054,72 @@
       heroCollabStage: [
         {
           profile: "hayakreev",
-          delay: 450,
+          delay: 420,
           steps: [
             {
-              selector: "#heroNameType",
-              rx: 0.12,
-              ry: 0.5,
+              selector: "#heroHeadlineType",
+              rx: 0.14,
+              ry: 0.45,
               duration: 780,
               typeText: true,
-              typeSpeed: 36,
+              typeSpeed: 34,
               boxLabel: "Hayakreev · editing",
               dwell: 520
             },
             {
-              selector: ".pf-hero-actions .pf-btn",
-              rx: 0.52,
+              selector: "#heroCounter1",
+              rx: 0.5,
               ry: 0.5,
-              duration: 820,
+              duration: 840,
+              select: true,
               click: true,
-              dwell: 500
+              dwell: 580
             }
           ]
         },
         {
           profile: "trace",
-          delay: 780,
+          delay: 760,
           steps: [
             {
-              selector: "#heroFloatBox2",
+              selector: "#heroFloatPill2",
               rx: 0.5,
               ry: 0.5,
-              duration: 840,
+              duration: 820,
               click: true,
               select: true,
               dwell: 620
             },
             {
-              selector: ".pf-counter-box--1",
+              selector: "#heroCounter2",
               rx: 0.5,
               ry: 0.5,
-              duration: 860,
-              select: true,
+              duration: 820,
               click: true,
-              dwell: 650
+              dwell: 520
             }
           ]
         },
         {
           profile: "ux",
-          delay: 1150,
+          delay: 1120,
           steps: [
             {
-              selector: "#heroFloatBox1",
+              selector: "#heroFloatPill1",
               rx: 0.5,
               ry: 0.5,
-              duration: 860,
+              duration: 820,
               click: true,
               select: true,
-              dwell: 600
+              dwell: 580
             },
             {
-              selector: "#heroRoleType",
-              rx: 0.14,
+              selector: "#heroGreetingType",
+              rx: 0.15,
               ry: 0.5,
-              duration: 820,
+              duration: 780,
               typeText: true,
-              typeSpeed: 22,
+              typeSpeed: 36,
               boxLabel: "UI / UX · typing",
               dwell: 520
             }
@@ -970,17 +1129,26 @@
       aboutCollabStage: [
         {
           profile: "ux",
-          delay: 260,
+          delay: 240,
           steps: [
             {
               selector: "#aboutCardType",
-              rx: 0.15,
-              ry: 0.5,
-              duration: 820,
+              rx: 0.18,
+              ry: 0.45,
+              duration: 800,
               typeText: true,
-              typeSpeed: 30,
+              typeSpeed: 32,
               boxLabel: "UI / UX · editing",
               dwell: 600
+            },
+            {
+              selector: "#aboutTiltedPill",
+              rx: 0.5,
+              ry: 0.5,
+              duration: 740,
+              click: true,
+              select: true,
+              dwell: 560
             }
           ]
         },
@@ -989,21 +1157,21 @@
           delay: 640,
           steps: [
             {
-              selector: ".pf-stat-card--accent",
+              selector: "#aboutStatHackathon",
               rx: 0.5,
               ry: 0.45,
               duration: 860,
               select: true,
               click: true,
-              dwell: 680
+              dwell: 640
             },
             {
-              selector: ".pf-moving-boxes-wrap",
-              rx: 0.45,
+              selector: ".pf-about-top-right .pf-btn",
+              rx: 0.5,
               ry: 0.5,
               duration: 820,
               click: true,
-              dwell: 520
+              dwell: 500
             }
           ]
         }
@@ -1058,95 +1226,85 @@
             {
               selector: "#services-heading",
               rx: 0.2,
-              ry: 0.5,
+              ry: 0.45,
               duration: 820,
               typeText: true,
               typeSpeed: 28,
               boxLabel: "Graph AI · typing",
-              dwell: 600
+              dwell: 580
+            },
+            {
+              selector: "#capCardAI",
+              rx: 0.5,
+              ry: 0.62,
+              duration: 820,
+              select: true,
+              click: true,
+              dwell: 620
             }
           ]
         },
         {
           profile: "reviewer",
-          delay: 720,
+          delay: 680,
           steps: [
             {
-              selector: ".pf-service-panel.is-active",
+              selector: "#capCardUI",
               rx: 0.5,
-              ry: 0.35,
+              ry: 0.65,
               duration: 840,
               select: true,
               click: true,
-              dwell: 650
+              dwell: 620
             },
             {
-              selector: ".pf-service-cta-card .pf-btn",
+              selector: "#capTallCard",
               rx: 0.5,
-              ry: 0.5,
-              duration: 800,
+              ry: 0.52,
+              duration: 840,
               click: true,
-              dwell: 500
+              dwell: 520
             }
           ]
         }
       ],
-      tracksCollabStage: [
+      credsCollabStage: [
         {
-          profile: "trace",
+          profile: "hayakreev",
           delay: 220,
           steps: [
             {
-              selector: "#trackTitle1",
-              rx: 0.2,
-              ry: 0.5,
-              duration: 800,
+              selector: "#creds-heading",
+              rx: 0.18,
+              ry: 0.45,
+              duration: 820,
               typeText: true,
-              typeSpeed: 40,
-              boxLabel: "TRACE · AI",
+              typeSpeed: 32,
+              boxLabel: "Verified · 06",
               dwell: 580
             }
           ]
         },
         {
           profile: "echohive",
-          delay: 520,
+          delay: 620,
           steps: [
             {
-              selector: "#trackTitle2",
-              rx: 0.2,
-              ry: 0.5,
-              duration: 840,
-              typeText: true,
-              typeSpeed: 38,
-              boxLabel: "EchoHive",
-              dwell: 600
-            }
-          ]
-        }
-      ],
-      honoursCollabStage: [
-        {
-          profile: "ux",
-          delay: 240,
-          steps: [
-            {
-              selector: "#honourTitle1",
-              rx: 0.18,
-              ry: 0.5,
-              duration: 820,
-              typeText: true,
-              typeSpeed: 32,
-              boxLabel: "1st Prize",
-              dwell: 620
-            },
-            {
-              selector: "#honourNext",
+              selector: ".pf-filter-bar",
               rx: 0.5,
               ry: 0.5,
               duration: 780,
               click: true,
-              dwell: 480
+              dwell: 450
+            },
+            {
+              selector: ".pf-cert-card",
+              rx: 0.5,
+              ry: 0.45,
+              duration: 840,
+              select: true,
+              click: true,
+              dwell: 680
             }
           ]
         }
@@ -1174,47 +1332,6 @@
               click: true,
               select: true,
               dwell: 620
-            }
-          ]
-        }
-      ],
-      credsCollabStage: [
-        {
-          profile: "hayakreev",
-          delay: 220,
-          steps: [
-            {
-              selector: "#creds-heading",
-              rx: 0.15,
-              ry: 0.5,
-              duration: 820,
-              typeText: true,
-              typeSpeed: 28,
-              boxLabel: "Verified · 06",
-              dwell: 580
-            }
-          ]
-        },
-        {
-          profile: "graph",
-          delay: 640,
-          steps: [
-            {
-              selector: ".pf-filter-bar",
-              rx: 0.5,
-              ry: 0.5,
-              duration: 800,
-              click: true,
-              dwell: 450
-            },
-            {
-              selector: ".pf-cert-card",
-              rx: 0.5,
-              ry: 0.42,
-              duration: 840,
-              select: true,
-              click: true,
-              dwell: 680
             }
           ]
         }
