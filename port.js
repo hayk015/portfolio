@@ -12,7 +12,7 @@
     trace: {
       meta: "Sep 2026 · 1st Prize — IGGNITRON 24-Hour Hackathon (KPR Institute of Technology)",
       title: "TRACE — Traceable Reasoning & Compliance Engine",
-      img: "/assets/aistudio/image_6a5f5e25.png",
+      img: "assets/aistudio/image_6a5f5e25.png",
       alt: "TRACE Copilot legal and compliance AI assistant interface",
       desc: "An enterprise AI system engineered in 24 hours for regulatory document intelligence, automated obligation extraction, and verifiable graph-backed compliance reasoning.",
       highlights: [
@@ -22,13 +22,14 @@
       ],
       stack: "Next.js · TypeScript · FastAPI · Llama 3.1 · Ollama · Neo4j · pgvector",
       links: [
-        { label: "Open Live App ↗", href: "https://trace-ten-bice.vercel.app/", primary: true }
+        { label: "Open Live App ↗", href: "https://trace-ten-bice.vercel.app/", primary: true },
+        { label: "View on GitHub ↗", href: "https://github.com/hayk015/TRACE", primary: false }
       ]
     },
     echohive: {
       meta: "Dec 2026 · Live Deployed AI Organizational Memory Platform",
       title: "EchoHive — Citation-Grounded Org Memory AI",
-      img: "/assets/aistudio/image_e91d8f4c.png",
+      img: "assets/aistudio/image_e91d8f4c.png",
       alt: "EchoHive organizational memory chat workspace interface",
       desc: "A secure organizational memory engine that preserves team decisions across projects with strict access control enforced prior to LLM retrieval.",
       highlights: [
@@ -42,27 +43,27 @@
         { label: "View on GitHub ↗", href: "https://github.com/Nimaai2007/Echo-Hive", primary: false }
       ]
     },
-    cricket: {
-      meta: "Nov 2025 · Live Responsive UI/UX Design System & Frontend Build",
-      title: "Cricket Platform — Multi-Device UI/UX",
-      img: "/assets/aistudio/image_e7d1fd2b.png",
-      alt: "Cricket Platform ICC team rankings interface",
-      desc: "End-to-end product design and frontend implementation for a modern cricket information platform covering match centers, fixtures, ICC team rankings, and structured scorecards.",
+    aegis: {
+      meta: "2026 · Live Deployed Explainable ML & Threat Intelligence SOC",
+      title: "AEGIS-NIDS — Explainable & Trust-Aware Network Defense",
+      img: "assets/aistudio/aegis_nids_ui.png",
+      alt: "AEGIS-NIDS SOC dashboard showing ensemble latency, defense state, and flow telemetry",
+      desc: "A full-stack Network Intrusion Detection and Prevention System combining deterministic rules, calibrated supervised ML ensembles, unsupervised zero-day anomaly detection, and TreeSHAP/LIME explainability.",
       highlights: [
-        "Designed modular component libraries in Figma with clear hierarchy across Test, ODI, and T20 rankings.",
-        "Engineered fluid layouts for desktop, tablet, and mobile viewports without horizontal overflow.",
-        "Focused on scannable live match data and clear navigation across fixtures, news, and team analytics."
+        "3-layer detection engine: Suricata/decision-tree rules, calibrated Random Forest/XGBoost/Extra Trees ensemble on 14 NetFlow v3 features, and GMM-EM + Isolation Forest zero-day detection.",
+        "Real-time TreeSHAP/LIME reliability scoring, Case-Based Reasoning memory, and Population Stability Index (PSI) drift monitoring.",
+        "Node.js 22 + TypeScript + Express backend with node:sqlite WAL persistence, Suricata/Zeek/tshark ingestion, active IPS firewall enforcement, and air-gapped SOC dashboard."
       ],
-      stack: "Figma · Design Systems · HTML5 · CSS3 · JavaScript · Responsive Web",
+      stack: "Node.js 22 · TypeScript · Express · SQLite · XGBoost · Random Forest · TreeSHAP · Tailwind CSS",
       links: [
-        { label: "Open Live Site ↗", href: "https://cricket-ui.netlify.app", primary: true },
-        { label: "View on GitHub ↗", href: "https://github.com/hayk015/Cricket_website_UI", primary: false }
+        { label: "Open Live App ↗", href: "https://aegis-nids-psi.vercel.app/", primary: true },
+        { label: "View on GitHub ↗", href: "https://github.com/hayk015/AEGIS-NIDS", primary: false }
       ]
     },
     apuroopaa: {
       meta: "2026 · Live Brand Showcase & Product Catalog · Coimbatore",
       title: "Apuroopaa Silvers — Luxury Silverware Catalog UI",
-      img: "/assets/aistudio/image_93b2caec.png",
+      img: "assets/aistudio/image_93b2caec.png",
       alt: "Apuroopaa Silvers handcrafted pure silver jewelry brand catalog interface",
       desc: "A refined editorial brand website and interactive product catalog crafted for Coimbatore's Apuroopaa Silvers, pairing heritage silverware storytelling with catalog browsing and direct inquiry.",
       highlights: [
@@ -611,6 +612,109 @@
   });
 
   /* --------------------------------------------------------------------------
+     9B. PROJECT BROWSER FRAMES: LIVE SCALED IFRAMES & FULL-UI TOGGLES
+     -------------------------------------------------------------------------- */
+  const VIRTUAL_DESKTOP_WIDTH = 1280;
+  const previewCards = Array.from(document.querySelectorAll("[data-preview-card]"));
+
+  function syncIframeScale(stage) {
+    const iframe = stage.querySelector(".pf-project-iframe");
+    if (!iframe) return;
+    const width = stage.clientWidth;
+    if (width <= 0) return;
+    const scale = width / VIRTUAL_DESKTOP_WIDTH;
+    iframe.style.transform = `scale(${scale})`;
+  }
+
+  function syncAllIframeScales() {
+    previewCards.forEach((card) => {
+      const stage = card.querySelector(".pf-browser-stage");
+      if (stage) syncIframeScale(stage);
+    });
+  }
+
+  previewCards.forEach((card) => {
+    const stage = card.querySelector(".pf-browser-stage");
+    const iframeWrap = card.querySelector(".pf-browser-iframe-wrap");
+    const iframe = card.querySelector(".pf-project-iframe");
+    const imgWrap = card.querySelector(".pf-browser-img-wrap");
+    const modeBtns = Array.from(card.querySelectorAll("[data-preview-mode]"));
+
+    if (iframe && iframeWrap) {
+      iframe.addEventListener("load", () => {
+        iframeWrap.classList.add("is-loaded");
+      });
+    }
+
+    modeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const mode = btn.dataset.previewMode;
+        const showLive = mode === "live";
+
+        modeBtns.forEach((b) => {
+          const active = b === btn;
+          b.classList.toggle("is-active", active);
+          b.setAttribute("aria-pressed", String(active));
+        });
+
+        if (iframeWrap) iframeWrap.hidden = !showLive;
+        if (imgWrap) imgWrap.hidden = showLive;
+        if (showLive && stage) {
+          syncIframeScale(stage);
+        }
+      });
+    });
+  });
+
+  if ("ResizeObserver" in window) {
+    const stageObserver = new ResizeObserver((entries) => {
+      entries.forEach((entry) => syncIframeScale(entry.target));
+    });
+    previewCards.forEach((card) => {
+      const stage = card.querySelector(".pf-browser-stage");
+      if (stage) stageObserver.observe(stage);
+    });
+  } else {
+    window.addEventListener("resize", syncAllIframeScales, { passive: true });
+  }
+  syncAllIframeScales();
+
+  /* --------------------------------------------------------------------------
+     9C. PROJECT NUMBER BOLD HIGHLIGHT AS USER STARTS TO VIEW
+     -------------------------------------------------------------------------- */
+  const projectCards = Array.from(document.querySelectorAll(".pf-project-card"));
+
+  if (projectCards.length > 0) {
+    let viewTicking = false;
+
+    function syncViewingProjectNumbers() {
+      viewTicking = false;
+      const vh = window.innerHeight || document.documentElement.clientHeight;
+      const rects = projectCards.map((card) => card.getBoundingClientRect());
+
+      projectCards.forEach((card, idx) => {
+        const r = rects[idx];
+        const nextRect = rects[idx + 1];
+        const enteredView = r.top < vh * 0.88 && r.bottom > 110;
+        const coveredByNext =
+          Boolean(nextRect) && nextRect.top <= r.top + r.height * 0.42;
+        card.classList.toggle("is-viewing", enteredView && !coveredByNext);
+      });
+    }
+
+    function requestProjectNumSync() {
+      if (viewTicking) return;
+      viewTicking = true;
+      window.requestAnimationFrame(syncViewingProjectNumbers);
+    }
+
+    window.addEventListener("scroll", requestProjectNumSync, { passive: true });
+    window.addEventListener("resize", requestProjectNumSync, { passive: true });
+    window.addEventListener("load", syncViewingProjectNumbers);
+    syncViewingProjectNumbers();
+  }
+
+  /* --------------------------------------------------------------------------
      10. CONTACT FORM VALIDATION & MAILTO HANDOFF
      -------------------------------------------------------------------------- */
   const contactForm = document.getElementById("contactForm");
@@ -679,7 +783,7 @@
     let cursorVisible = false;
 
     const interactiveSelector =
-      "a, button, input, textarea, [role='tab'], .pf-project-media, .pf-cert-card, .pf-bento-card, .pf-cap-card";
+      "a, button, input, textarea, [role='tab'], .pf-browser-img-wrap, .pf-cert-card, .pf-bento-card, .pf-cap-card";
 
     document.addEventListener(
       "mousemove",

@@ -46,7 +46,7 @@ function verifyDistAssets() {
   }
 
   // Match local asset strings referenced dynamically in port.js
-  const jsAssetRegex = /"(\/(?:src\/assets|assets)\/[^"]+)"/g;
+  const jsAssetRegex = /"(\/?(?:src\/assets|assets)\/[^"]+)"/g;
   for (const match of js.matchAll(jsAssetRegex)) {
     refs.add(match[1]);
   }
@@ -81,7 +81,8 @@ function build() {
     fs.copyFileSync(srcPath, path.join(DIST_DIR, fileName));
   }
 
-  // Copy public/ contents to dist root (maps /assets/aistudio/... correctly)
+  // Copy root assets/ and public/ contents to dist root (maps assets/... cleanly)
+  copyDirIfExists(path.join(ROOT_DIR, "assets"), path.join(DIST_DIR, "assets"));
   copyDirIfExists(path.join(ROOT_DIR, "public"), DIST_DIR);
 
   // Copy src/assets/ to dist/src/assets/ (maps /src/assets/images/... correctly)
