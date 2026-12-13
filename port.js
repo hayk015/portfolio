@@ -75,6 +75,26 @@
       links: [
         { label: "Open Live Site ↗", href: "https://apuroopaa.vercel.app/", primary: true }
       ]
+    },
+    sqc: {
+      meta: "Apr 2026 · 3rd Prize InnovatX CIT · 2nd Prize Paper Presentation (SNS)",
+      title: "SQC Analyzer — Statistical Quality Control AI",
+      img: "assets/aistudio/sqc_analyzer_grid.jpg",
+      alt: "SQC Analyzer statistical process control precision grid",
+      desc: "An applied statistical analytics engine designed to monitor real-world fibre industry process stability, variance shifts, and control-chart anomalies.",
+      highlights: [
+        "Automates X-bar, R-chart, and variance tracking diagnostics for continuous industrial quality assurance.",
+        "Earned 3rd Prize at InnovatX 2026 (CIT Coimbatore) and 2nd Prize for SPC research paper at SNS College of Technology.",
+        "Implemented with Python scientific libraries (SciPy, NumPy, pandas) and R statistical modeling."
+      ],
+      stack: "Python · SciPy · NumPy · pandas · R · Statistical Process Control",
+      links: [
+        {
+          label: "Verify SPC Certificate ↗",
+          href: "https://drive.google.com/file/d/1GNfyApYEPhgy5nMhjMsPZ1DBG1D3O-qy/view?usp=sharing",
+          primary: true
+        }
+      ]
     }
   };
 
@@ -783,7 +803,7 @@
     let cursorVisible = false;
 
     const interactiveSelector =
-      "a, button, input, textarea, [role='tab'], .pf-browser-img-wrap, .pf-cert-card, .pf-bento-card, .pf-cap-card";
+      "a, button, input, textarea, [role='tab'], .pf-browser-img-wrap, .pf-award-card, .pf-cert-card, .pf-bento-card, .pf-cap-card";
 
     document.addEventListener(
       "mousemove",
@@ -1368,6 +1388,39 @@
               duration: 840,
               click: true,
               dwell: 520
+            }
+          ]
+        }
+      ],
+      awardsCollabStage: [
+        {
+          profile: "ux",
+          delay: 220,
+          steps: [
+            {
+              selector: "#awards-heading",
+              rx: 0.18,
+              ry: 0.45,
+              duration: 800,
+              typeText: true,
+              typeSpeed: 32,
+              boxLabel: "Verified · 03",
+              dwell: 560
+            }
+          ]
+        },
+        {
+          profile: "trace",
+          delay: 600,
+          steps: [
+            {
+              selector: "#awardTitle1",
+              rx: 0.45,
+              ry: 0.5,
+              duration: 820,
+              select: true,
+              click: true,
+              dwell: 640
             }
           ]
         }

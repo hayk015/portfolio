@@ -1883,11 +1883,305 @@ html.pf-travel-active #aboutStatPrizes {
 }
 
 /* ==========================================================================
-   05. CERTIFICATIONS SECTION (MATCHING SCREENSHOT 5 — REPLACES LATEST ARTICLES)
+   05. PRIZES & VERIFIED PROOFS SECTION (FROM PAST VERSIONS)
+   ========================================================================== */
+
+.pf-awards {
+  padding-top: 92px;
+  padding-bottom: 42px;
+}
+
+.pf-awards-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.pf-award-card {
+  background: var(--pf-card);
+  border-radius: 22px;
+  padding: 18px;
+  border: 1px solid rgba(16, 17, 22, 0.05);
+  box-shadow: 0 8px 26px rgba(24, 34, 68, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  transition: transform 0.28s var(--pf-ease), box-shadow 0.28s var(--pf-ease);
+}
+
+.pf-award-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 20px 44px rgba(24, 34, 68, 0.1);
+}
+
+.pf-award-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pf-award-rank {
+  display: inline-flex;
+  align-items: center;
+  padding: 5px 12px;
+  border-radius: var(--pf-radius-pill);
+  font-family: var(--pf-font-display);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.pf-award-rank--1st {
+  background: rgba(51, 87, 255, 0.12);
+  color: var(--pf-blue);
+}
+
+.pf-award-rank--2nd {
+  background: #e4e9f5;
+  color: #1e3a8a;
+}
+
+.pf-award-rank--3rd {
+  background: rgba(245, 184, 46, 0.2);
+  color: #855200;
+}
+
+.pf-award-date {
+  font-family: var(--pf-font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--pf-muted);
+}
+
+.pf-award-proof {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  flex-shrink: 0;
+  aspect-ratio: 16 / 10;
+  border-radius: 15px;
+  overflow: hidden;
+  background: #edf1f8;
+  border: 1px solid rgba(16, 17, 22, 0.07);
+  padding: 0;
+  text-align: left;
+}
+
+.pf-award-proof--dark {
+  background: #0b0e14;
+}
+
+.pf-award-proof img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center;
+  transition: transform 0.35s var(--pf-ease);
+}
+
+.pf-award-proof:hover img {
+  transform: scale(1.02);
+}
+
+.pf-award-proof-pill {
+  position: absolute;
+  left: 10px;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: var(--pf-radius-pill);
+  background: rgba(16, 17, 22, 0.78);
+  color: var(--pf-white);
+  font-family: var(--pf-font-display);
+  font-size: 11px;
+  font-weight: 600;
+  backdrop-filter: blur(8px);
+}
+
+.pf-award-proof--cert {
+  background: transparent;
+  border: none;
+}
+
+.pf-award-cert-cover {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  padding: 18px;
+  border-radius: 15px;
+  background: linear-gradient(135deg, #0b2063 0%, #2447e8 56%, #5776ff 100%);
+  color: var(--pf-white);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+}
+
+.pf-award-cert-cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 20%, rgba(255, 255, 255, 0.25) 0%, transparent 56%);
+  pointer-events: none;
+}
+
+.pf-award-cert-center {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pf-award-cert-tag {
+  padding: 5px 11px;
+  border-radius: var(--pf-radius-pill);
+  background: rgba(255, 255, 255, 0.16);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-family: var(--pf-font-display);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+
+.pf-award-proof--cert:hover .pf-cert-hover-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.pf-award-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.pf-award-title {
+  font-family: var(--pf-font-display);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.03em;
+  color: var(--pf-ink);
+}
+
+.pf-award-org {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--pf-blue);
+}
+
+.pf-award-desc {
+  font-size: 14px;
+  line-height: 1.58;
+  color: var(--pf-body);
+}
+
+.pf-award-proofs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding-top: 12px;
+  border-top: 1px solid var(--pf-border);
+}
+
+.pf-award-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 13px;
+  border-radius: var(--pf-radius-pill);
+  border: 1px solid rgba(16, 17, 22, 0.12);
+  background: var(--pf-white);
+  color: var(--pf-ink);
+  font-family: var(--pf-font-display);
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 0.2s var(--pf-ease), color 0.2s var(--pf-ease),
+    border-color 0.2s var(--pf-ease);
+}
+
+.pf-award-action--primary {
+  background: var(--pf-ink);
+  border-color: var(--pf-ink);
+  color: var(--pf-white);
+}
+
+.pf-award-action:hover {
+  background: var(--pf-blue);
+  border-color: var(--pf-blue);
+  color: var(--pf-white);
+}
+
+.pf-merit-bar {
+  margin-top: 20px;
+  background: var(--pf-card);
+  border-radius: 20px;
+  padding: 20px 24px;
+  border: 1px solid rgba(16, 17, 22, 0.06);
+  box-shadow: 0 8px 24px rgba(24, 34, 68, 0.04);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pf-merit-left {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-width: 0;
+}
+
+.pf-merit-cgpa {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 15px;
+  border-radius: 14px;
+  background: rgba(51, 87, 255, 0.11);
+  color: var(--pf-blue);
+  font-family: var(--pf-font-display);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.pf-merit-title {
+  font-family: var(--pf-font-display);
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--pf-ink);
+  letter-spacing: -0.02em;
+}
+
+.pf-merit-sub {
+  font-size: 13.5px;
+  color: var(--pf-muted);
+  margin-top: 2px;
+}
+
+.pf-merit-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ==========================================================================
+   06. CERTIFICATIONS SECTION (MATCHING SCREENSHOT 5 — REPLACES LATEST ARTICLES)
    ========================================================================== */
 
 .pf-credentials {
-  padding-top: 92px;
+  padding-top: 52px;
   padding-bottom: 84px;
 }
 
@@ -2902,6 +3196,7 @@ html.pf-travel-active #aboutStatPrizes {
     width: min(100%, 250px);
   }
 
+  .pf-awards-grid,
   .pf-certs-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -2982,8 +3277,14 @@ html.pf-travel-active #aboutStatPrizes {
   .pf-cap-bento {
     grid-template-columns: 1fr;
   }
+  .pf-awards-grid,
   .pf-certs-grid {
     grid-template-columns: 1fr;
+  }
+  .pf-merit-left {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
   }
   .pf-footer { padding: 64px 20px 36px; }
 }
